@@ -1,515 +1,233 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Dylan Duan — Software Engineer & Artist</title>
-    <meta name="description"
-        content="Portfolio of Dylan Duan — high school software engineer & award-winning artist. Gold Medal, Louvre 2026. Python, Java, C++, Next.js, Swift." />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Courier+Prime:ital,wght@0,400;0,700;1,400;1,700&family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Syne:wght@400;700;800&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css" />
-    <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dylan Duan</title>
+  <meta name="description" content="Dylan Duan writes software and draws and paints by hand. Projects, artwork and the awards they won, including a gold medal at the Carrousel du Louvre in 2026.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="preload" href="fonts/cooper-hewitt-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
 </head>
-
 <body>
 
-    <!-- Starfield Canvas -->
-    <canvas id="starfield"></canvas>
+<header class="masthead">
+  <a href="#top" class="masthead-name">Dylan Duan</a>
+  <nav aria-label="Sections">
+    <a href="#software">Software</a>
+    <a href="#art">Art</a>
+    <a href="#contact">Contact</a>
+  </nav>
+</header>
 
-    <!-- Atelier Index Navigation -->
-    <nav class="site-nav" id="siteNav">
-        <a href="#hero" class="nav-logo">Dylan Duan</a>
-        <div class="nav-progress" id="navProgress"></div>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#about"    class="nav-link" data-target="about">   <span class="nav-num">01</span><span class="nav-label">About</span>   </a></li>
-            <li><a href="#projects" class="nav-link" data-target="projects"><span class="nav-num">02</span><span class="nav-label">Work</span>    </a></li>
-            <li><a href="#art"      class="nav-link" data-target="art">     <span class="nav-num">03</span><span class="nav-label">Art</span>     </a></li>
-            <li><a href="#skills"   class="nav-link" data-target="skills">  <span class="nav-num">04</span><span class="nav-label">Skills</span>  </a></li>
-            <li><a href="#contact"  class="nav-link" data-target="contact"> <span class="nav-num">05</span><span class="nav-label">Contact</span> </a></li>
-        </ul>
-        <span class="nav-indicator" id="navIndicator" aria-hidden="true"></span>
-        <button class="nav-burger" id="navBurger" aria-label="Open menu">
-            <span></span>
-            <span></span>
+<main id="top">
+
+  <section class="hero">
+    <div class="hero-text">
+      <h1><span class="keep">I'm Dylan Duan.</span> <span class="keep">I build software,</span> <span class="keep">and I draw and paint</span> <span class="keep">by hand.</span></h1>
+      <p>I mostly learned to code by breaking stuff until it worked. These days that means web apps, iOS apps, things wired up to AI APIs, and robot code for my VEX team, 77174A “Holy Airball!”.</p>
+      <p>Off the screen I work in ink, gouache and charcoal. Somehow some of it ended up hanging in the Louvre.</p>
+      <p class="hero-links">
+        <a href="https://github.com/Kiddo4993">GitHub</a>
+        <a href="https://www.instagram.com/dylan_duan2010/">Instagram</a>
+        <a href="mailto:dylanduancanada@gmail.com">Email</a>
+      </p>
+    </div>
+
+    <figure class="work work--hero">
+      <button class="work-view" type="button" aria-label="View Recurrence Between Two Best Friends larger">
+        <img src="img/recurrence.webp" width="1004" height="1400" fetchpriority="high"
+             alt="A huge wolf drawn in white constellation lines on black paper, bowing its head toward a small figure who reaches up to it.">
+      </button>
+      <figcaption class="label">
+        <p class="label-title"><cite>Recurrence Between Two Best Friends</cite></p>
+        <p class="label-medium">White ink and gouache on black paper</p>
+        <p>Gold medal, 4th International Art Games, Carrousel du Louvre, Paris, January 2026</p>
+      </figcaption>
+    </figure>
+  </section>
+
+  <section id="software" class="section">
+    <h2>Software</h2>
+    <p class="section-intro">Things I've built, roughly newest first. Anything with an “Open” link runs in your browser.</p>
+
+    <article class="work work--feature">
+      <a class="feature-shot" href="https://spark-vex-app.vercel.app">
+        <img src="img/sparkvex.webp" width="1280" height="800" loading="lazy"
+             alt="The SparkVEX home page: a sample ranking table of VEX teams with Bayesian ratings and confidence bars.">
+      </a>
+      <div class="label">
+        <h3 class="label-title"><cite>SparkVEX</cite>, 2026</h3>
+        <p class="label-medium">TypeScript, Next.js, PostgreSQL, Prisma</p>
+        <p>Upload a Tournament Manager file from a VEX event and get Bayesian ratings for every team, with how sure the model is about each one. We use it to pick alliance partners.</p>
+        <p class="label-note">It predicted our final rank to within 2%.</p>
+        <p class="label-links"><a href="https://spark-vex-app.vercel.app">Open SparkVEX</a> <a href="https://github.com/Kiddo4993/Spark-Vex-App">Source</a></p>
+      </div>
+    </article>
+
+    <div class="label-grid">
+      <article class="label">
+        <h3 class="label-title"><cite>Star Trek Lab</cite>, 2026</h3>
+        <p class="label-medium">TypeScript, Next.js</p>
+        <p>A physics lab built around Star Trek. Drag the numbers, make a guess, and watch the graphs redraw.</p>
+        <p class="label-links"><a href="https://star-trek-lab.vercel.app">Open</a> <a href="https://github.com/Kiddo4993/Star-Trek-Lab">Source</a></p>
+      </article>
+
+      <article class="label">
+        <h3 class="label-title"><cite>Train AI From Scratch</cite>, 2026</h3>
+        <p class="label-medium">Python, PyTorch</p>
+        <p>Learn the five main ways AI gets trained by training six small models yourself, on a laptop, in minutes.</p>
+        <p class="label-links"><a href="https://kiddo4993.github.io/train-ai-from-scratch/">Open</a> <a href="https://github.com/Kiddo4993/train-ai-from-scratch">Source</a></p>
+      </article>
+
+      <article class="label">
+        <h3 class="label-title"><cite>Fixel</cite>, 2026</h3>
+        <p class="label-medium">Python</p>
+        <p>Screenshot whatever you're stuck on and get unstuck. A macOS terminal AI with memory and a built-in editor. Bring your own Claude, Gemini or GPT key.</p>
+        <p class="label-links"><a href="https://kiddo4993.github.io/fixel/">Website</a> <a href="https://github.com/Kiddo4993/fixel">Source</a></p>
+      </article>
+
+      <article class="label">
+        <h3 class="label-title"><cite>Wipeout-Core</cite>, 2026</h3>
+        <p class="label-medium">C++, PROS</p>
+        <p>Odometry and PID motion for VEX V5 robots. Every formula is written out and explained from scratch instead of copied from a library.</p>
+        <p class="label-links"><a href="https://github.com/Kiddo4993/Wipeout-Core">Source</a></p>
+      </article>
+
+      <article class="label">
+        <h3 class="label-title"><cite>Maîtrise</cite>, 2026</h3>
+        <p class="label-medium">TypeScript</p>
+        <p>French from A1 to C1: a skill tree, fourteen kinds of exercise, speech recognition and spaced repetition.</p>
+        <p class="label-links"><a href="https://french-app-xi.vercel.app">Open</a> <a href="https://github.com/Kiddo4993/FrenchApp">Source</a></p>
+      </article>
+
+      <article class="label">
+        <h3 class="label-title"><cite>Lineage</cite>, 2026</h3>
+        <p class="label-medium">TypeScript, React</p>
+        <p>Learn to draw in 45 days, with a lesson a day, AI feedback on what you draw, and a streak to keep.</p>
+        <p class="label-links"><a href="https://lineage-ruddy.vercel.app">Open</a> <a href="https://github.com/Kiddo4993/Lineage">Source</a></p>
+      </article>
+
+      <article class="label">
+        <h3 class="label-title"><cite>Sanctum</cite>, 2026</h3>
+        <p class="label-medium">JavaScript, Expo, OpenAI, ElevenLabs</p>
+        <p>A calm Bible verse scroller for iOS and Android, with AI-written meanings, narration, saved verses and friends.</p>
+        <p class="label-links"><a href="https://bible-quote-scroller-rn.vercel.app">Open</a> <a href="https://github.com/Kiddo4993/Sanctum">Source</a></p>
+      </article>
+
+      <article class="label">
+        <h3 class="label-title"><cite>SaintThunderBird Tutoring</cite>, 2025</h3>
+        <p class="label-medium">JavaScript, Node.js, Zoom API</p>
+        <p>A tutoring platform for a non-profit that works with First Nations students. Dashboards for students and tutors, Zoom links made automatically, and an admin side.</p>
+        <p class="label-links"><a href="https://saint-thunder-bird-tutoring-xi.vercel.app">Open</a></p>
+      </article>
+    </div>
+
+    <h3 class="minor-head">Smaller things</h3>
+    <ul class="minor">
+      <li><a href="https://github.com/Kiddo4993/Discord-Bot-Imbued-With-AI-Claude-API-">Discord bot</a> on the Claude API, prompted so hard it acts like an actual unhinged person instead of a polite assistant.</li>
+      <li><a href="https://github.com/Kiddo4993/Clash-Royale-Website-with-API-KEYS">Clash Royale tracker</a> that pulls card stats from the official API and saves decks. Current deck: Miner Poison. Yes, I'm that guy.</li>
+      <li><a href="https://github.com/Kiddo4993/FutureMe-Venturelift">FutureMe VentureLift</a>, a hackathon project that matches students with mentors and simulates running a startup.</li>
+      <li><a href="https://vocabapp-seven.vercel.app">Vocab Lab</a>, an offline vocabulary trainer with its own review scheduler and no backend.</li>
+      <li><a href="https://github.com/Kiddo4993/Gym-App-IOS">Gym tracker</a> in SwiftUI with a push, pull and legs split, progression charts and a home-screen widget.</li>
+    </ul>
+  </section>
+
+  <section id="art" class="section">
+    <h2>Drawings and paintings</h2>
+    <p class="section-intro">All of it is physical: ink, gouache, charcoal and acrylic. No digital layers and no AI. Click a piece to see it larger.</p>
+
+    <div class="pair">
+      <p class="pair-note">The same winter afternoon, twice: first in charcoal, then again in colour.</p>
+      <figure class="work">
+        <button class="work-view" type="button" aria-label="View A Door to Friendship larger">
+          <img src="img/door-to-friendship.webp" width="1200" height="915" loading="lazy"
+               alt="Charcoal drawing of friends in a snowball fight on a path under bare winter trees, pale light coming through the branches.">
         </button>
-    </nav>
-
-    <!-- Mobile overlay -->
-    <div class="nav-overlay" id="navOverlay">
-        <button class="nav-overlay-close" id="navClose" aria-label="Close menu">&#215;</button>
-        <ul class="nav-overlay-links">
-            <li><a href="#about"    class="nav-overlay-link" data-target="about">   <span>01</span> About   </a></li>
-            <li><a href="#projects" class="nav-overlay-link" data-target="projects"><span>02</span> Work    </a></li>
-            <li><a href="#art"      class="nav-overlay-link" data-target="art">     <span>03</span> Art     </a></li>
-            <li><a href="#skills"   class="nav-overlay-link" data-target="skills">  <span>04</span> Skills  </a></li>
-            <li><a href="#contact"  class="nav-overlay-link" data-target="contact"> <span>05</span> Contact </a></li>
-        </ul>
+        <figcaption class="label">
+          <p class="label-title"><cite>A Door to Friendship</cite></p>
+          <p class="label-medium">Charcoal and white on paper</p>
+          <p>Bronze award, 24th Canada International Children's Art Festival, Toronto, August 2026</p>
+        </figcaption>
+      </figure>
+      <figure class="work">
+        <button class="work-view" type="button" aria-label="View Friendship in Colour larger">
+          <img src="img/friendship-in-colour.webp" width="1200" height="956" loading="lazy"
+               alt="Acrylic painting of the same snowball fight in golden light with violet snow and teal leaves, a fox watching from the corner.">
+        </button>
+        <figcaption class="label">
+          <p class="label-title"><cite>Friendship in Colour</cite></p>
+          <p class="label-medium">Acrylic on canvas</p>
+          <p>First prize, 14th Youth World Cup Painting Competition, in support of UNICEF Canada, August 2026</p>
+        </figcaption>
+      </figure>
     </div>
 
-    <div class="content-wrapper">
+    <div class="art-grid">
+      <figure class="work">
+        <button class="work-view" type="button" aria-label="View The Legacy of al-Khwarizmi larger">
+          <img src="img/al-khwarizmi.webp" width="1200" height="974" loading="lazy"
+               alt="Charcoal drawing of the scholar al-Khwarizmi in his study, surrounded by an armillary sphere, star charts, a map, numerals and a book showing x² + 10x = 39.">
+        </button>
+        <figcaption class="label">
+          <p class="label-title"><cite>The Legacy of al-Khwarizmi</cite></p>
+          <p class="label-medium">Charcoal and white on paper</p>
+          <p>Finalist, ArtEffect Summer Competition 2026, Lowell Milken Center for Unsung Heroes</p>
+          <p class="label-note">His book gave us the word “algebra”, and his name became “algorithm”. The open book shows x² + 10x = 39, solved by completing the square.</p>
+        </figcaption>
+      </figure>
 
-        <!-- ===== HERO ===== -->
-        <section class="section hero" id="hero">
-            <div class="hero-inner">
-                <div class="hero-left">
-                    <p class="hero-eyebrow" data-load style="--d:.05s">Software Engineer · Artist</p>
-                    <h1 class="hero-name">Dylan<br><em>Duan</em></h1>
-                    <div class="hero-social">
-                        <a href="https://github.com/Kiddo4993" target="_blank" rel="noopener" class="hero-arrow-link" data-load style="--d:.5s">GitHub <span class="arrow">→</span></a>
-                        <a href="https://www.instagram.com/dylan_duan2010/" target="_blank" rel="noopener" class="hero-arrow-link" data-load style="--d:.57s">Instagram <span class="arrow">→</span></a>
-                        <a href="https://art-portfolio.dylanduan2010.dev/" target="_blank" rel="noopener" class="hero-arrow-link" data-load style="--d:.64s">Art Portfolio <span class="arrow">→</span></a>
-                    </div>
-                </div>
+      <figure class="work">
+        <button class="work-view" type="button" aria-label="View Street Corner larger">
+          <img src="img/street-corner.webp" width="902" height="1200" loading="lazy"
+               alt="Gouache painting of a crowded city street corner at dusk: a man in a yellow coat rushes forward as papers fly, while an old man sits and rests.">
+        </button>
+        <figcaption class="label">
+          <p class="label-title"><cite>Street Corner</cite></p>
+          <p class="label-medium">Gouache and acrylic on canvas</p>
+          <p>Silver award, 23rd Canada International Children's Art Festival, Toronto, August 2025</p>
+        </figcaption>
+      </figure>
 
-                <div class="hero-rule" data-load="rule" style="--d:.3s"></div>
-
-                <div class="hero-right">
-                    <div class="hero-award" data-load style="--d:.4s">
-                        <p class="award-label">Médaille d'Or</p>
-                        <p class="award-event">Carrousel du Louvre<br>Paris · January 2026</p>
-                    </div>
-                    <div class="hero-awards-minor" data-load style="--d:.5s">
-                        <p><span class="star-icon">✦</span> Silver Award — CICAF Toronto · 2025</p>
-                        <p><span class="star-icon">✦</span> Silver Award — CICAF Toronto · 2024</p>
-                    </div>
-                    <p class="hero-tagline" data-load style="--d:.58s">I build apps, web platforms, and AI tools.<br>Obsessed with hackathons and VEX Robotics.</p>
-                    <span class="margin-note hero-note" data-load style="--d:.66s">* Yes, physical canvas art. No prompts, just getting messy with ink.</span>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== ABOUT ===== -->
-        <section class="section" id="about">
-            <div class="section-inner fade-in">
-                <div class="section-header">
-                    <p class="section-label">01 / ABOUT</p>
-                    <h2 class="section-title">Who I Am</h2>
-                </div>
-
-                <div class="about-editorial">
-                    <div class="about-pull">
-                        <p class="pull-quote">Mostly learned to code by breaking stuff until it worked.</p>
-                        <span class="margin-note about-note">* Team 77174A "Holy Airball!" — still trying to make autonomous work.</span>
-                    </div>
-                    <div class="about-body">
-                        <p class="about-text">
-                            Started out making basic scripts in Python and Java, but lately I just spend my time building full web apps, iOS stuff, and wiring up AI APIs.
-                        </p>
-                        <p class="about-text">
-                            Huge nerd for <strong>VEX Robotics</strong> (Team 77174A "Holy Airball!"). I built an app called SparkVEX that uses actual Bayesian math to pick our alliances. Off the screen, I do a lot of <strong>ink and gouache art</strong>. Somehow finessed my way into showing my pieces at the Louvre in Paris and CICAF Toronto.
-                        </p>
-
-                        <ul class="about-list">
-                            <li>Robotics — VEX competitor & alliance strategist</li>
-                            <li>CTF & Hacking — Capture the Flag enthusiast</li>
-                            <li>Hackathons — Building under pressure, fast</li>
-                            <li>Mobile Dev — Swift & cross-platform apps</li>
-                            <li class="about-list-gold">Art — Ink · Gouache · Mixed Media</li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== PROJECTS ===== -->
-        <section class="section" id="projects">
-            <div class="section-inner fade-in">
-                <div class="section-header">
-                    <p class="section-label">02 / WORK</p>
-                    <h2 class="section-title">Featured Work</h2>
-                </div>
-
-                <p class="projects-intro">Shipping fast, breaking things, building them back better. Here's the stuff I'm most proud of — pulled live from my GitHub.</p>
-
-                <!-- Featured / Hero Project -->
-                <div class="project-featured fade-in" id="projectFeatured">
-                    <div class="project-featured-glow"></div>
-                    <div class="project-featured-inner">
-                        <div class="project-featured-badge">✦ FLAGSHIP</div>
-                        <div class="project-featured-content">
-                            <div class="project-featured-left">
-                                <h3 class="project-featured-name">SparkVEX</h3>
-                                <p class="project-featured-desc">
-                                    Production-ready VEX Robotics scouting platform. Bayesian probability model for alliance picks, chess-style ELO ratings with uncertainty, skills rankings, real-time team chat, task boards, and live data scraping from competition feeds.
-                                </p>
-                                <p class="project-featured-tags">
-                                    <span class="tag-pill tag-pill--ts">TypeScript</span>
-                                    <span class="tag-pill tag-pill--next">Next.js</span>
-                                    <span class="tag-pill tag-pill--db">PostgreSQL</span>
-                                    <span class="tag-pill tag-pill--tool">Prisma</span>
-                                    <span class="tag-pill tag-pill--tool">NextAuth</span>
-                                </p>
-                            </div>
-                            <div class="project-featured-right">
-                                <div class="project-featured-stats">
-                                    <div class="pf-stat">
-                                        <div class="pf-stat-val-container">
-                                            <svg class="icon-git icon-git--star" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97 1.937 4.19a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l1.936-4.189-3.046-2.97a.75.75 0 0 1 .415-1.279l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
-                                            <span class="pf-stat-num" data-repo="Spark-Vex-App" data-field="stargazers_count">1</span>
-                                        </div>
-                                        <span class="pf-stat-label">Stars</span>
-                                    </div>
-                                    <div class="pf-stat">
-                                        <div class="pf-stat-val-container">
-                                            <svg class="icon-git icon-git--fork" viewBox="0 0 16 16" width="14" height="14" fill="currentColor"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v4.256a2.251 2.251 0 1 0 1.5 0V5.372Zm8 3.128a2.251 2.251 0 1 0-1.5 0v-4.256a2.251 2.251 0 1 0-1.5 0v4.256Zm-1.5-5.378a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-10.5 7.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm10.5 0a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"></path></svg>
-                                            <span class="pf-stat-num" data-repo="Spark-Vex-App" data-field="forks_count">0</span>
-                                        </div>
-                                        <span class="pf-stat-label">Forks</span>
-                                    </div>
-                                    <div class="pf-stat">
-                                        <div class="pf-stat-val-container">
-                                            <span class="pf-stat-num">1.5K</span>
-                                        </div>
-                                        <span class="pf-stat-label">Lines</span>
-                                    </div>
-                                </div>
-                                <div class="project-featured-links">
-                                    <a href="https://spark-vex-app.vercel.app" target="_blank" rel="noopener" class="pf-link pf-link--live">
-                                        <span class="pf-link-dot"></span> Live Demo
-                                    </a>
-                                    <a href="https://github.com/Kiddo4993/Spark-Vex-App" target="_blank" rel="noopener" class="pf-link pf-link--src">
-                                        View Source →
-                                    </a>
-                                </div>
-                                <span class="margin-note project-note">* SparkVEX predicted our rank within 2% margin.</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Project Grid -->
-                <div class="projects-grid">
-
-                    <div class="project-card fade-in" id="projectLineage">
-                        <div class="project-card-glow project-card-glow--ts"></div>
-                        <div class="project-card-header">
-                            <span class="project-card-num">01</span>
-                            <span class="project-card-lang">
-                                <span class="lang-dot lang-dot--ts"></span>TypeScript
-                            </span>
-                        </div>
-                        <h3 class="project-card-name">Lineage</h3>
-                        <p class="project-card-desc">An art-focused creative app — my newest project. Built for artists who want a clean, distraction-free environment to showcase and organize their work.</p>
-                        <div class="project-card-tags">
-                            <span>TypeScript</span><span>React</span><span>Art Platform</span>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://github.com/Kiddo4993/Lineage" target="_blank" rel="noopener" class="pc-link">Source →</a>
-                            <div class="project-card-stats" data-repo="Lineage">
-                                <span class="pc-stat-item">
-                                    <svg class="icon-git icon-git--star" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97 1.937 4.19a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l1.936-4.189-3.046-2.97a.75.75 0 0 1 .415-1.279l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
-                                    <span class="pc-stat" data-field="stargazers_count">0</span>
-                                </span>
-                                <span class="pc-stat-item">
-                                    <svg class="icon-git icon-git--fork" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v4.256a2.251 2.251 0 1 0 1.5 0V5.372Zm8 3.128a2.251 2.251 0 1 0-1.5 0v-4.256a2.251 2.251 0 1 0-1.5 0v4.256Zm-1.5-5.378a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-10.5 7.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm10.5 0a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"></path></svg>
-                                    <span class="pc-stat" data-field="forks_count">0</span>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card fade-in" id="projectTutoring">
-                        <div class="project-card-glow project-card-glow--js"></div>
-                        <div class="project-card-header">
-                            <span class="project-card-num">02</span>
-                            <span class="project-card-lang">
-                                <span class="lang-dot lang-dot--js"></span>JavaScript
-                            </span>
-                        </div>
-                        <h3 class="project-card-name">SaintThunderBird</h3>
-                        <p class="project-card-desc">Non-profit tutoring platform for First Nations students. Student & tutor dashboards, auto-generated Zoom links, and a full admin backend — all built from scratch.</p>
-                        <div class="project-card-tags">
-                            <span>Node.js</span><span>JavaScript</span><span>Zoom API</span>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://saint-thunder-bird-tutoring-xi.vercel.app" target="_blank" rel="noopener" class="pc-link pc-link--live"><span class="pf-link-dot"></span> Live</a>
-                            <a href="https://github.com/Kiddo4993/SaintThunderBirdTutoring" target="_blank" rel="noopener" class="pc-link">Source →</a>
-                            <div class="project-card-stats" data-repo="SaintThunderBirdTutoring">
-                                <span class="pc-stat-item">
-                                    <svg class="icon-git icon-git--star" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97 1.937 4.19a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l1.936-4.189-3.046-2.97a.75.75 0 0 1 .415-1.279l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
-                                    <span class="pc-stat" data-field="stargazers_count">0</span>
-                                </span>
-                                <span class="pc-stat-item">
-                                    <svg class="icon-git icon-git--fork" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v4.256a2.251 2.251 0 1 0 1.5 0V5.372Zm8 3.128a2.251 2.251 0 1 0-1.5 0v-4.256a2.251 2.251 0 1 0-1.5 0v4.256Zm-1.5-5.378a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-10.5 7.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm10.5 0a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"></path></svg>
-                                    <span class="pc-stat" data-field="forks_count">0</span>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card fade-in" id="projectSanctum">
-                        <div class="project-card-glow project-card-glow--swift"></div>
-                        <div class="project-card-header">
-                            <span class="project-card-num">03</span>
-                            <span class="project-card-lang">
-                                <span class="lang-dot lang-dot--swift"></span>Swift
-                            </span>
-                        </div>
-                        <h3 class="project-card-name">Sanctum</h3>
-                        <p class="project-card-desc">Bible app that actually feels good to use. Social-feed UX, GPT-4o verse breakdowns, ElevenLabs audio narration, and built-in group chats.</p>
-                        <div class="project-card-tags">
-                            <span>Swift</span><span>Supabase</span><span>OpenAI</span><span>ElevenLabs</span>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://github.com/Kiddo4993/Sanctum" target="_blank" rel="noopener" class="pc-link">Source →</a>
-                            <div class="project-card-stats" data-repo="Sanctum">
-                                <span class="pc-stat-item">
-                                    <svg class="icon-git icon-git--star" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97 1.937 4.19a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l1.936-4.189-3.046-2.97a.75.75 0 0 1 .415-1.279l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
-                                    <span class="pc-stat" data-field="stargazers_count">0</span>
-                                </span>
-                                <span class="pc-stat-item">
-                                    <svg class="icon-git icon-git--fork" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v4.256a2.251 2.251 0 1 0 1.5 0V5.372Zm8 3.128a2.251 2.251 0 1 0-1.5 0v-4.256a2.251 2.251 0 1 0-1.5 0v4.256Zm-1.5-5.378a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-10.5 7.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm10.5 0a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"></path></svg>
-                                    <span class="pc-stat" data-field="forks_count">0</span>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card fade-in" id="projectVentureLift">
-                        <div class="project-card-glow project-card-glow--html"></div>
-                        <div class="project-card-header">
-                            <span class="project-card-num">04</span>
-                            <span class="project-card-lang">
-                                <span class="lang-dot lang-dot--html"></span>HTML
-                            </span>
-                        </div>
-                        <h3 class="project-card-name">FutureMe VentureLift</h3>
-                        <p class="project-card-desc">Hackathon project — a career discovery platform that matches students with mentors and simulates real startup experiences to build entrepreneurship skills.</p>
-                        <div class="project-card-tags">
-                            <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Hackathon</span>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://github.com/Kiddo4993/FutureMe-Venturelift" target="_blank" rel="noopener" class="pc-link">Source →</a>
-                            <div class="project-card-stats" data-repo="FutureMe-Venturelift">
-                                <span class="pc-stat-item">
-                                    <svg class="icon-git icon-git--star" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97 1.937 4.19a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l1.936-4.189-3.046-2.97a.75.75 0 0 1 .415-1.279l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
-                                    <span class="pc-stat" data-field="stargazers_count">0</span>
-                                </span>
-                                <span class="pc-stat-item">
-                                    <svg class="icon-git icon-git--fork" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v4.256a2.251 2.251 0 1 0 1.5 0V5.372Zm8 3.128a2.251 2.251 0 1 0-1.5 0v-4.256a2.251 2.251 0 1 0-1.5 0v4.256Zm-1.5-5.378a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-10.5 7.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm10.5 0a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"></path></svg>
-                                    <span class="pc-stat" data-field="forks_count">0</span>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card fade-in" id="projectDiscord">
-                        <div class="project-card-glow project-card-glow--py"></div>
-                        <div class="project-card-header">
-                            <span class="project-card-num">05</span>
-                            <span class="project-card-lang">
-                                <span class="lang-dot lang-dot--py"></span>Python
-                            </span>
-                        </div>
-                        <h3 class="project-card-name">Discord AI Bot</h3>
-                        <p class="project-card-desc">Discord bot wired into the Claude API with absurdly detailed system prompts so it acts like an actual unhinged person instead of a boring assistant.</p>
-                        <div class="project-card-tags">
-                            <span>Python</span><span>Discord.py</span><span>Claude API</span>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://github.com/Kiddo4993/Discord-Bot-Imbued-With-AI-Claude-API-" target="_blank" rel="noopener" class="pc-link">Source →</a>
-                            <div class="project-card-stats" data-repo="Discord-Bot-Imbued-With-AI-Claude-API-">
-                                <span class="pc-stat-item">
-                                    <svg class="icon-git icon-git--star" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97 1.937 4.19a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l1.936-4.189-3.046-2.97a.75.75 0 0 1 .415-1.279l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
-                                    <span class="pc-stat" data-field="stargazers_count">0</span>
-                                </span>
-                                <span class="pc-stat-item">
-                                    <svg class="icon-git icon-git--fork" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v4.256a2.251 2.251 0 1 0 1.5 0V5.372Zm8 3.128a2.251 2.251 0 1 0-1.5 0v-4.256a2.251 2.251 0 1 0-1.5 0v4.256Zm-1.5-5.378a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-10.5 7.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm10.5 0a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"></path></svg>
-                                    <span class="pc-stat" data-field="forks_count">0</span>
-                                </span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="project-card fade-in" id="projectClash">
-                        <div class="project-card-glow project-card-glow--js"></div>
-                        <div class="project-card-header">
-                            <span class="project-card-num">06</span>
-                            <span class="project-card-lang">
-                                <span class="lang-dot lang-dot--js"></span>JavaScript
-                            </span>
-                        </div>
-                        <h3 class="project-card-name">Clash Royale Tracker</h3>
-                        <p class="project-card-desc">Built a live game tracker because I play too much CR. Pulls real-time card stats from the official API, tracks the meta, and saves decks.</p>
-                        <div class="project-card-tags">
-                            <span>JavaScript</span><span>REST API</span><span>HTML</span>
-                        </div>
-                        <div class="project-card-footer">
-                            <a href="https://github.com/Kiddo4993/Clash-Royale-Website-with-API-KEYS" target="_blank" rel="noopener" class="pc-link">Source →</a>
-                            <div class="project-card-stats" data-repo="Clash-Royale-Website-with-API-KEYS">
-                                <span class="pc-stat-item">
-                                    <svg class="icon-git icon-git--star" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M8 .25a.75.75 0 0 1 .673.418l1.882 3.815 4.21.612a.75.75 0 0 1 .416 1.279l-3.046 2.97 1.937 4.19a.75.75 0 0 1-1.088.791L8 12.347l-3.766 1.98a.75.75 0 0 1-1.088-.79l1.936-4.189-3.046-2.97a.75.75 0 0 1 .415-1.279l4.21-.611L7.327.668A.75.75 0 0 1 8 .25Z"></path></svg>
-                                    <span class="pc-stat" data-field="stargazers_count">0</span>
-                                </span>
-                                <span class="pc-stat-item">
-                                    <svg class="icon-git icon-git--fork" viewBox="0 0 16 16" width="12" height="12" fill="currentColor"><path d="M5 3.25a.75.75 0 1 1-1.5 0 .75.75 0 0 1 1.5 0Zm0 2.122a2.25 2.25 0 1 0-1.5 0v4.256a2.251 2.251 0 1 0 1.5 0V5.372Zm8 3.128a2.251 2.251 0 1 0-1.5 0v-4.256a2.251 2.251 0 1 0-1.5 0v4.256Zm-1.5-5.378a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm-10.5 7.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm10.5 0a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Z"></path></svg>
-                                    <span class="pc-stat" data-field="forks_count">0</span>
-                                </span>
-                            </div>
-                        </div>
-                        <span class="margin-note card-note-clash">* Current deck: Miner Poison. Yes, I'm that guy.</span>
-                    </div>
-
-                </div>
-
-                <div class="projects-github-cta fade-in">
-                    <a href="https://github.com/Kiddo4993" target="_blank" rel="noopener" class="github-cta-link">
-                        <span class="github-cta-text">View all repositories on GitHub</span>
-                        <span class="github-cta-arrow">→</span>
-                    </a>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== ART PORTFOLIO ===== -->
-        <section class="section" id="art">
-            <div class="section-inner fade-in">
-                <div class="section-header section-header--art">
-                    <p class="section-label section-label--gold">03 / ART</p>
-                    <h2 class="section-title section-title--art">Creative Work</h2>
-                </div>
-
-                <p class="art-intro">
-                    I do physical art: no AI, no digital layers. Just ink, gouache, and getting messy. Still wild to me that these hung in the Louvre.
-                </p>
-
-                <div class="art-entries">
-
-                    <!-- COSMIC — Recurrence -->
-                    <div class="art-entry art-entry--cosmic fade-in">
-                        <div class="art-entry-visual art-entry-visual--cosmic">
-                            <span class="art-glyph">✦</span>
-                        </div>
-                        <div class="art-entry-body">
-                            <h3 class="art-entry-title">Recurrence Between Two Best Friends</h3>
-                            <p class="art-entry-medium">White ink &amp; gouache on black paper</p>
-                            <p class="art-entry-desc">A giant cosmic wolf made out of constellation lines staring down some tiny guy.</p>
-                            <p class="art-award art-award--gold-foil">✦ Médaille d'Or — Carrousel du Louvre, Paris · Jan 2026</p>
-                            <a href="https://art-portfolio.dylanduan2010.dev/" target="_blank" rel="noopener" class="art-link art-link--cosmic">View Portfolio →</a>
-                        </div>
-                    </div>
-
-                    <!-- POP — Street Corner -->
-                    <div class="art-entry art-entry--pop fade-in">
-                        <div class="art-entry-visual art-entry-visual--pop">
-                            <span class="art-glyph">◈</span>
-                        </div>
-                        <div class="art-entry-body">
-                            <h3 class="art-entry-title art-entry-title--pop">Street Corner</h3>
-                            <p class="art-entry-medium">Gouache &amp; acrylic on canvas</p>
-                            <p class="art-entry-desc">Just a really chaotic, crowded city street at dusk doing its thing.</p>
-                            <p class="art-award art-award--pop">✦ Silver Award — CICAF Toronto · Aug 2025</p>
-                            <a href="https://www.instagram.com/dylan_duan2010/" target="_blank" rel="noopener" class="art-link art-link--pop">Follow @dylan_duan2010 →</a>
-                        </div>
-                    </div>
-
-                    <!-- INK — Life After-Effects -->
-                    <div class="art-entry art-entry--ink fade-in">
-                        <div class="art-entry-visual art-entry-visual--ink">
-                            <span class="art-glyph">▲</span>
-                        </div>
-                        <div class="art-entry-body">
-                            <h3 class="art-entry-title art-entry-title--ink">Life After-Effects</h3>
-                            <p class="art-entry-medium">Pen &amp; ink, direct on paper</p>
-                            <p class="art-entry-desc">Huge figures dropping out of the sky onto a wrecked city. No pencil sketch first — straight ink.</p>
-                            <p class="art-award art-award--ink">✦ Silver Award — CICAF Toronto · Aug 2024</p>
-                            <a href="https://github.com/Kiddo4993" target="_blank" rel="noopener" class="art-link art-link--ink">GitHub/Kiddo4993 →</a>
-                        </div>
-                    </div>
-
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== SKILLS ===== -->
-        <section class="section" id="skills">
-            <div class="section-inner fade-in">
-                <div class="section-header">
-                    <p class="section-label">04 / TECH STACK</p>
-                    <h2 class="section-title">Tech Stack</h2>
-                </div>
-
-                <div class="skills-table">
-                    <div class="skill-col">
-                        <p class="col-head">Languages</p>
-                        <hr class="col-rule">
-                        <ul class="skill-list">
-                            <li>Python</li>
-                            <li>Java</li>
-                            <li>C++</li>
-                            <li>TypeScript</li>
-                            <li>JavaScript</li>
-                            <li>Swift</li>
-                            <li>Lua</li>
-                            <li>HTML / CSS</li>
-                        </ul>
-                    </div>
-
-                    <div class="skill-col">
-                        <p class="col-head">Frameworks</p>
-                        <hr class="col-rule">
-                        <ul class="skill-list">
-                            <li>Next.js</li>
-                            <li>React</li>
-                            <li>Node.js</li>
-                            <li>TailwindCSS</li>
-                            <li>Prisma ORM</li>
-                            <li>NextAuth.js</li>
-                            <li>Discord.py</li>
-                        </ul>
-                    </div>
-
-                    <div class="skill-col">
-                        <p class="col-head">Tools &amp; DBs</p>
-                        <hr class="col-rule">
-                        <ul class="skill-list">
-                            <li>Git / GitHub</li>
-                            <li>PostgreSQL</li>
-                            <li>Supabase</li>
-                            <li>Firebase</li>
-                            <li>Vercel / Neon</li>
-                            <li>OpenAI API</li>
-                            <li>Claude API</li>
-                        </ul>
-                    </div>
-                </div>
-                <span class="margin-note skills-note">* mostly learned by building.</span>
-            </div>
-        </section>
-
-        <!-- ===== CONTACT ===== -->
-        <section class="section" id="contact">
-            <div class="section-inner fade-in">
-                <div class="section-header">
-                    <p class="section-label">05 / CONTACT</p>
-                    <h2 class="section-title">Get In Touch</h2>
-                </div>
-
-                <div class="contact-body">
-                    <p class="contact-line">
-                        If you want to build something cool, team up for a hackathon, or literally just talk about code and art — shoot me a message.
-                    </p>
-                    <ul class="contact-list">
-                        <li><a href="mailto:dylanduancanada@gmail.com" class="contact-link">dylanduancanada@gmail.com <span class="arrow">→</span></a></li>
-                        <li><a href="https://github.com/Kiddo4993" target="_blank" rel="noopener" class="contact-link">github.com/Kiddo4993 <span class="arrow">→</span></a></li>
-                        <li><a href="https://www.instagram.com/dylan_duan2010/" target="_blank" rel="noopener" class="contact-link contact-link--gold">instagram.com/dylan_duan2010 <span class="arrow">→</span></a></li>
-                        <li><a href="https://art-portfolio.dylanduan2010.dev/" target="_blank" rel="noopener" class="contact-link contact-link--gold">art-portfolio.dylanduan2010.dev <span class="arrow">→</span></a></li>
-                    </ul>
-                </div>
-            </div>
-        </section>
-
-        <!-- ===== FOOTER ===== -->
-        <footer class="footer">
-            <p>EOF. Designed &amp; built by Dylan Duan · © 2026</p>
-        </footer>
+      <figure class="work">
+        <button class="work-view" type="button" aria-label="View Life After-Effects larger">
+          <img src="img/life-after-effects.webp" width="821" height="1200" loading="lazy"
+               alt="Dense pen and ink drawing of huge figures falling from the sky onto a wrecked city around a dark globe.">
+        </button>
+        <figcaption class="label">
+          <p class="label-title"><cite>Life After-Effects</cite></p>
+          <p class="label-medium">Pen and ink on paper</p>
+          <p>Silver award, 22nd Canada International Children's Art Festival, Toronto, August 2024</p>
+          <p class="label-note">Straight ink, no pencil sketch first.</p>
+        </figcaption>
+      </figure>
     </div>
 
-    <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.27/dist/lenis.min.js" integrity="sha384-R18XzqnxvVLEF+BYfhpmDx30v7eP83fAckyfoRzK7/Uf6nGqufcmsk0eAKo7S3RU" crossorigin="anonymous"></script>
-    <script src="script.js"></script>
+    <p class="art-more">The story behind each piece, and the certificates, are on my <a href="https://art-portfolio.dylanduan2010.dev/">art portfolio</a>.</p>
+  </section>
+
+  <section id="contact" class="section section--contact">
+    <h2>Contact</h2>
+    <p>If you want to build something, team up for a hackathon, or just talk about code and art, send me a message.</p>
+    <dl class="contact">
+      <dt>Email</dt><dd><a href="mailto:dylanduancanada@gmail.com">dylanduancanada@gmail.com</a></dd>
+      <dt>Code</dt><dd><a href="https://github.com/Kiddo4993">github.com/Kiddo4993</a></dd>
+      <dt>Art</dt><dd><a href="https://www.instagram.com/dylan_duan2010/">@dylan_duan2010</a> on Instagram</dd>
+    </dl>
+  </section>
+
+</main>
+
+<footer class="colophon">
+  <p>Set in Cooper Hewitt, the typeface of the Smithsonian's design museum, with titles in Newsreader. The art photos are of the originals. Made by Dylan Duan, 2026.</p>
+</footer>
+
+<dialog class="viewer" id="viewer" aria-label="Artwork">
+  <form method="dialog"><button class="viewer-close">Close</button></form>
+  <p id="viewerCaption" class="viewer-caption"></p>
+</dialog>
+
+<script src="script.js"></script>
 </body>
-
 </html>
