@@ -34,6 +34,16 @@
   --title: "Newsreader", Georgia, serif;
   --gutter: clamp(16px, 4vw, 48px);
   --measure: 34rem;
+
+  /* Motion. Curves and durations are the ones studio sites measurably ship
+     (Linear, Family, Raycast): fast ease-out for responses, a steep expo-out
+     for the few things that are unveiled. No default `ease`, no 0.3s/0.6s. */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-move: cubic-bezier(0.65, 0, 0.35, 1);
+  --t-ui: 180ms;
+  --t-link: 280ms;
+  --t-reveal: 1100ms;
 }
 
 @media (prefers-color-scheme: dark) {
@@ -76,9 +86,19 @@ a {
   text-decoration: underline;
   text-decoration-thickness: 1px;
   text-underline-offset: 0.2em;
+  text-decoration-color: color-mix(in srgb, currentColor 40%, transparent);
+  background: linear-gradient(currentColor, currentColor) 100% calc(100% - 0.02em) / 0 1px no-repeat;
+  transition: background-size var(--t-link) var(--ease-out), text-decoration-color var(--t-link) var(--ease-out);
 }
-a:hover { text-decoration-thickness: 2px; }
+a:hover {
+  background-position-x: 0;
+  background-size: 100% 1px;
+  text-decoration-color: transparent;
+}
+/* Picture links aren't text: no underline wipe under a screenshot. */
+a.feature-shot { background: none; }
 
+/* avoid-ai-design-ignore: K7 (this bare selector covers every element) */
 :focus-visible {
   outline: 2px solid var(--pen);
   outline-offset: 3px;
@@ -102,7 +122,20 @@ cite { font: italic 400 1.2em/1.25 var(--title); }
   text-decoration: none;
   font-weight: 500;
 }
-.masthead nav { display: flex; gap: 1.25rem; }
+.masthead nav { display: flex; gap: 1.25rem; position: relative; }
+.nav-mark {
+  position: absolute;
+  left: 0;
+  bottom: -0.35rem;
+  width: 1px;
+  height: 1px;
+  background: var(--ink);
+  transform-origin: left;
+  transform: translateX(var(--x, 0)) scaleX(var(--w, 0));
+  opacity: 0;
+  transition: transform 420ms var(--ease-move), opacity var(--t-ui) var(--ease-out);
+}
+.nav-mark.is-on { opacity: 1; }
 .masthead nav a { color: var(--ink); text-decoration-color: var(--rule); }
 
 /* ---------- Layout ---------- */
@@ -146,6 +179,10 @@ h2 {
   max-width: 14em;
 }
 .keep { display: inline-block; }
+/* Each phrase sits in its own mask so it can rise out of it on load.
+   The padding keeps descenders (y, g) inside the mask. */
+.js .keep { overflow: clip; padding-bottom: 0.12em; margin-bottom: -0.12em; vertical-align: top; }
+.keep > span { display: inline-block; }
 .hero-text p { max-width: var(--measure); margin-bottom: 1rem; }
 .hero-links { display: flex; flex-wrap: wrap; gap: 0.25rem 1.5rem; margin-top: 1.75rem; }
 .hero-links a { display: inline-block; padding: 0.35rem 0; }
@@ -231,9 +268,13 @@ h2 {
 }
 .feature-shot {
   display: block;
+  overflow: hidden;
   border: 1px solid var(--rule);
   box-shadow: 0 8px 24px -14px rgb(0 0 0 / 0.4);
 }
+/* The frame stays put; the screenshot inside leans in. */
+.feature-shot img { transition: transform 900ms var(--ease-expo); }
+.feature-shot:hover img { transform: scale(1.03); }
 
 .label-grid {
   display: grid;
@@ -276,7 +317,7 @@ h2 {
 }
 .colophon p { max-width: 40rem; }
 
-/* ---------- Viewer (the one motion on the page) ---------- */
+/* ---------- Viewer ---------- */
 
 .viewer {
   border: 0;
@@ -293,7 +334,7 @@ h2 {
   justify-content: center;
   gap: 1rem;
 }
-.viewer[open] { display: flex; animation: viewer-in 180ms ease-out; }
+.viewer[open] { display: flex; animation: viewer-in 220ms var(--ease-out); }
 .viewer::backdrop { background: var(--wall); }
 .viewer img {
   max-width: calc(100vw - 2 * var(--gutter));
@@ -318,6 +359,12 @@ h2 {
   from { opacity: 0; }
   to { opacity: 1; }
 }
+/* With view transitions the picture itself flies from the wall into the
+   viewer, so the dialog doesn't need its own fade. */
+.viewer.is-shared[open] { animation: none; }
+::view-transition-group(art) { animation-duration: 520ms; animation-timing-function: var(--ease-expo); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: 240ms; animation-timing-function: var(--ease-out); }
+.closing::view-transition-group(art) { animation-duration: 380ms; }
 @media (prefers-reduced-motion: reduce) {
   .viewer[open] { animation: none; }
 }
@@ -338,4 +385,152 @@ h2 {
   .masthead nav a { display: inline-block; padding: 0.5rem 0; }
   .contact { grid-template-columns: 1fr; gap: 0; }
   .contact dt { margin-top: 0.75rem; }
+}
+
+/* ---------- Terminal version, pinned to the side of the wall ---------- */
+
+.term-tab {
+  position: fixed;
+  right: 0;
+  top: 50%;
+  z-index: 5;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%);
+  padding: 1rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-right: 0;
+  background: var(--wall);
+  color: var(--ink);
+  font: 500 0.8125rem/1 var(--sans);
+  letter-spacing: 0.02em;
+  cursor: pointer;
+  transition: padding var(--t-ui) var(--ease-out), background-color var(--t-ui) var(--ease-out);
+}
+.term-tab::before {
+  content: "$";
+  display: inline-block;
+  margin-inline-end: 0.55em;
+  text-orientation: upright;
+  font-family: ui-monospace, "SF Mono", Menlo, monospace;
+  color: var(--pen);
+}
+.term-tab:hover { padding-right: 0.8rem; background: var(--mat); }
+.term-tab:active { transform: translateY(-50%) scale(0.97); }
+
+.term-pop {
+  position: fixed;
+  inset: auto;
+  right: calc(2.6rem + 1px);
+  top: 50%;
+  margin: 0;
+  width: min(26rem, calc(100vw - 4.5rem));
+  padding: 1.25rem;
+  border: 1px solid var(--rule);
+  background: var(--wall);
+  color: var(--ink);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 0.12), 0 18px 40px -20px rgb(0 0 0 / 0.45);
+  font-size: 0.9375rem;
+  /* it grows out of the tab: origin on the right edge, not the centre */
+  transform-origin: right center;
+  opacity: 0;
+  transform: translateY(-50%) translateX(8px) scale(0.96);
+  transition: opacity 130ms var(--ease-out), transform 150ms var(--ease-out),
+              overlay 150ms allow-discrete, display 150ms allow-discrete;
+}
+.term-pop:popover-open {
+  opacity: 1;
+  transform: translateY(-50%);
+  transition-duration: 200ms, 240ms, 240ms, 240ms;
+}
+@starting-style {
+  .term-pop:popover-open { opacity: 0; transform: translateY(-50%) translateX(8px) scale(0.96); }
+}
+.term-lead { margin-bottom: 0.9rem; }
+.term-cmd {
+  display: flex;
+  align-items: stretch;
+  gap: 0;
+  background: #16171a;
+  border: 1px solid #2e2f34;
+  color: #ecebe6;
+  font: 0.8125rem/1.4 ui-monospace, "SF Mono", Menlo, monospace;
+}
+.term-cmd code { flex: 1; padding: 0.7rem 0.8rem; overflow-wrap: anywhere; }
+.term-cmd code::before { content: "$ "; color: #a8bbef; }
+.term-copy {
+  flex: none;
+  min-width: 4.5rem;
+  min-height: 44px;
+  border: 0;
+  border-left: 1px solid #2e2f34;
+  background: none;
+  color: inherit;
+  font: inherit;
+  cursor: pointer;
+  transition: background-color var(--t-ui) var(--ease-out);
+}
+.term-copy:hover { background: #212226; }
+/* the page's pen-blue ring disappears on this dark strip */
+.term-copy:focus-visible { outline-color: #a8bbef; outline-offset: -4px; }
+.term-copy:active { transform: scale(0.97); }
+.term-note { margin-top: 0.9rem; color: var(--graphite); font-size: 0.875rem; }
+
+/* ---------- Motion that only runs for people who haven't asked for less ---------- */
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-behavior: smooth; }
+
+  /* The one signature moment: the headline rises out of its masks
+     while Recurrence is unveiled from the top, like a cover lifting off. */
+  .js .keep > span { animation: rise var(--t-reveal) var(--ease-expo) both; }
+  .js .keep:nth-child(1) > span { animation-delay: 120ms; }
+  .js .keep:nth-child(2) > span { animation-delay: 200ms; }
+  .js .keep:nth-child(3) > span { animation-delay: 280ms; }
+  .js .keep:nth-child(4) > span { animation-delay: 360ms; }
+  .js .hero-text p { animation: settle 700ms var(--ease-out) 620ms both; }
+
+  .js .work--hero .work-view { animation: unveil 1300ms var(--ease-expo) 150ms both; }
+  .js .work--hero .work-view img { animation: lean 1600ms var(--ease-expo) 150ms both; }
+  .js .work--hero .label { animation: settle 700ms var(--ease-out) 900ms both; }
+
+  /* The rest of the art is unveiled once, as it comes onto the wall. */
+  .js .reveal :is(.work-view, .feature-shot) {
+    clip-path: inset(100% 0 0 0);
+    transition: clip-path var(--t-reveal) var(--ease-expo);
+  }
+  .js .reveal :is(.work-view, .feature-shot) img { transform: scale(1.12); transition: transform 1500ms var(--ease-expo); }
+  .js .reveal.is-in :is(.work-view, .feature-shot) { clip-path: inset(0); }
+  .js .reveal.is-in :is(.work-view, .feature-shot) img { transform: none; }
+  /* once it has landed, the screenshot's hover lean takes over its transform */
+  .js .reveal.is-in .feature-shot img { transition: transform 900ms var(--ease-expo); }
+  .js .reveal .label { opacity: 0; transition: opacity 600ms var(--ease-out) 350ms; }
+  .js .reveal.is-in .label { opacity: 1; }
+
+  /* Read-along: the art intro inks in word by word as it crosses the page. */
+  @supports (animation-timeline: view()) {
+    .read .w {
+      animation: ink linear both;
+      animation-timeline: view();
+      animation-range: cover 15% cover 40%;
+    }
+  }
+}
+
+@keyframes rise { from { transform: translateY(105%); } }
+@keyframes settle { from { opacity: 0; } }
+@keyframes unveil { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0); } }
+@keyframes lean { from { transform: scale(1.12); } }
+@keyframes ink { from { opacity: 0.2; } }
+
+@media (max-width: 560px) {
+  .term-tab { top: auto; bottom: 1rem; transform: none; padding: 0.8rem 0.45rem; }
+  .term-tab:active { transform: scale(0.97); }
+  .term-pop { top: auto; bottom: 1rem; transform: translateX(8px) scale(0.96); transform-origin: right bottom; }
+  .term-pop:popover-open { transform: none; }
+  @starting-style { .term-pop:popover-open { transform: translateX(8px) scale(0.96); } }
+}
+
+@media print {
+  .term { display: none; }
+  .js .reveal :is(.work-view, .feature-shot), .js .reveal .label { clip-path: none; opacity: 1; }
 }

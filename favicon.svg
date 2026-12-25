@@ -1,8 +1,9 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
-  <!-- Three stars joined by constellation lines, from Recurrence: white ink on black paper. -->
-  <rect width="32" height="32" rx="5" fill="#16171a"/>
-  <path d="M7 23 L15 9 L25 17" fill="none" stroke="#ecebe6" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="7" cy="23" r="3.2" fill="#ecebe6"/>
-  <circle cx="15" cy="9" r="3.6" fill="#ecebe6"/>
-  <circle cx="25" cy="17" r="2.8" fill="#ecebe6"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- A D drawn the way Recurrence is drawn: white lines joining stars on black paper.
+       The big star is the site's pen blue. Corners sit on the 16px grid (8-unit steps). -->
+  <rect width="128" height="128" rx="26" fill="#16171a"/>
+  <path d="M40 32 H64 L92 56 V72 L64 96 H40 Z" fill="none" stroke="#ecebe6" stroke-width="10" stroke-linejoin="round"/>
+  <circle cx="40" cy="32" r="11" fill="#ecebe6"/>
+  <circle cx="40" cy="96" r="9" fill="#ecebe6"/>
+  <circle cx="92" cy="64" r="15" fill="#a8bbef"/>
 </svg>

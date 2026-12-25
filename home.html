@@ -8,7 +8,11 @@
   <meta name="color-scheme" content="light dark">
   <link rel="preload" href="fonts/cooper-hewitt-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <link rel="manifest" href="site.webmanifest">
+  <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
 
@@ -18,6 +22,7 @@
     <a href="#software">Software</a>
     <a href="#art">Art</a>
     <a href="#contact">Contact</a>
+    <span class="nav-mark" aria-hidden="true"></span>
   </nav>
 </header>
 
@@ -25,7 +30,9 @@
 
   <section class="hero">
     <div class="hero-text">
-      <h1><span class="keep">I'm Dylan Duan.</span> <span class="keep">I build software,</span> <span class="keep">and I draw and paint</span> <span class="keep">by hand.</span></h1>
+      <!-- avoid-ai-design-ignore: K7 (style.css has a global :focus-visible ring) -->
+      <!-- avoid-ai-design-ignore: SD5 (each phrase is masked for the load-in; no word is accented) -->
+      <h1><span class="keep"><span>I'm Dylan Duan.</span></span> <span class="keep"><span>I build software,</span></span> <span class="keep"><span>and I draw and paint</span></span> <span class="keep"><span>by hand.</span></span></h1>
       <p>I mostly learned to code by breaking stuff until it worked. These days that means web apps, iOS apps, things wired up to AI APIs, and robot code for my VEX team, 77174A “Holy Airball!”.</p>
       <p>Off the screen I work in ink, gouache and charcoal. Somehow some of it ended up hanging in the Louvre.</p>
       <p class="hero-links">
@@ -136,7 +143,7 @@
 
   <section id="art" class="section">
     <h2>Drawings and paintings</h2>
-    <p class="section-intro">All of it is physical: ink, gouache, charcoal and acrylic. No digital layers and no AI. Click a piece to see it larger.</p>
+    <p class="section-intro read">All of it is physical: ink, gouache, charcoal and acrylic. No digital layers and no AI. Click a piece to see it larger.</p>
 
     <div class="pair">
       <p class="pair-note">The same winter afternoon, twice: first in charcoal, then again in colour.</p>
@@ -222,6 +229,15 @@
 <footer class="colophon">
   <p>Set in Cooper Hewitt, the typeface of the Smithsonian's design museum, with titles in Newsreader. The art photos are of the originals. Made by Dylan Duan, 2026.</p>
 </footer>
+
+<aside class="term" aria-label="Terminal version">
+  <button class="term-tab" type="button" popovertarget="termPop">Terminal version</button>
+  <div class="term-pop" id="termPop" popover>
+    <p class="term-lead">This site has a second version that only exists in a terminal. Paste this into Terminal:</p>
+    <div class="term-cmd"><code id="termCmd">curl -sL portfolio-v2-psi-seven.vercel.app</code><button class="term-copy" type="button" data-copy="termCmd">Copy</button></div>
+    <p class="term-note">Browsers get this page. Terminals get something stranger, with every project on it.</p>
+  </div>
+</aside>
 
 <dialog class="viewer" id="viewer" aria-label="Artwork">
   <form method="dialog"><button class="viewer-close">Close</button></form>

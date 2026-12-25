@@ -1,0 +1,16 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "rewrites": [
+    {
+      "source": "/",
+      "has": [{ "type": "header", "key": "user-agent", "value": ".*([Cc]url|[Ww]get|HTTPie|httpie|xh/).*" }],
+      "destination": "/terminal.txt"
+    },
+    { "source": "/", "destination": "/home.html" }
+  ],
+  "redirects": [{ "source": "/index.html", "destination": "/", "permanent": true }],
+  "headers": [
+    { "source": "/terminal.txt", "headers": [{ "key": "Content-Type", "value": "text/plain; charset=utf-8" }] },
+    { "source": "/", "headers": [{ "key": "Vary", "value": "User-Agent" }] }
+  ]
+}
