@@ -12,9 +12,11 @@ All notable changes to this project will be documented here.
 - New typefaces: Host Grotesk, Alegreya italic, Pinyon Script.
 
 ### Added
+- An opening sequence: construction lines draw in around the cover box on black before the painting fades up.
+- Chapter transitions in WebGL (`stage.js`): the painting turns to line-work, an orb of light opens, it burns away into stars, and the next painting draws itself in from its own lines.
+- A much stronger scroll camera: each painting pushes in toward a face. Plates settle as they arrive; the word cloud has depth.
 - Robots: a Blender-built VEX robot (`robot/make-robot.py`) rendered with three.js, driving a recorded run of `robot.mjs` as you scroll, with a live readout, an arm lift and a crane shot at the end.
 - For people: the charcoal snowball painting turns into the colour version through an AI-generated clip (122 frames, scrubbed by scroll).
-- A light bloom covers the cut from the cover to chapter I.
 - Elsewhere: doors to the art and film portfolios; the film door plays a clip on hover.
 - Smooth scrolling with Lenis.
 

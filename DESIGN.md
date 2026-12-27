@@ -35,7 +35,7 @@ All self-hosted with OFL licences in `fonts/`.
 
 ## Components
 
-- **Stage** (`canvas#stage`): fixed, full viewport. The active scene is the last `.scene` whose top is
+- **Stage** (`canvas#stage`, `stage.js`): fixed, full viewport, one WebGL quad (2D canvas fallback). The active scene is the last `.scene` whose top is
   above the bottom of the viewport. Each scene names its painting (`data-art`), focal point
   (`data-focus`), zoom target (`data-zoom`) and dimming (`data-dim`).
 - **Opener**: 190vh. Word starts at 92vh, line 34vh below it, painting credit bottom-right.
@@ -55,15 +55,21 @@ All self-hosted with OFL licences in `fonts/`.
 
 Smooth scroll is Lenis (`lerp 0.085`). Everything else is driven by scroll position, not time:
 
-- painting zoom toward the focal point, eased out over the scene;
-- a warm light bloom covers the cut from the cover to chapter I;
+- the opening: construction lines draw themselves around the cover box on black (SVG, 1.5s), then
+  the box, the painting and the chrome arrive in that order;
+- the stage is a WebGL shader (`stage.js`): each painting pushes in toward a face (zoom up to 1.7) as
+  you scroll, with slight pointer parallax;
+- between chapters the painting dissolves: it turns to white line-work (Sobel edges), an orb of light
+  opens, the picture burns away from the orb into sparks and a starfield, and the next painting draws
+  itself back in from its own lines, then fills with colour;
 - the charcoal-to-colour turn in chapter IV: 122 WebP frames of an AI clip (MiniMax H3 Max via
   Creative Claw, first and last frames are Dylan's two paintings), scrubbed while the chapter holds;
-- screenshots settle 70px onto their plates; cloud words drift at their own rates;
+- plates settle as they arrive (the painting crop scales 1.28 to 1, the screenshot rises 90px);
+  cloud words drift at their own rates, the small ones blurred and pale like distant ones;
 - the robot drives, lifts its arm at 74–88%, and the camera cranes up at the end.
 
-UI transitions use `cubic-bezier(0.22, 1, 0.36, 1)` at 200–400ms. Reduced motion: no Lenis, no zoom,
-bloom, drift or rail travel; the turn and the drive still follow the scrollbar.
+UI transitions use `cubic-bezier(0.22, 1, 0.36, 1)` at 200–400ms. Reduced motion: no Lenis, no intro, zoom,
+dissolve, drift or rail travel (paintings cut at the midpoint); the turn and the drive still follow the scrollbar.
 
 ## Rasters and provenance
 
