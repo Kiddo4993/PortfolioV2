@@ -1,0 +1,74 @@
+# DESIGN.md: Coding Version
+
+The portfolio is an edition in six chapters. Each chapter opens on one of Dylan's paintings, drawn
+full-bleed on a fixed canvas; a giant chapter word and a serif line scroll over it, then torn paper
+slides up carrying the projects. Everything below describes what shipped in `home.html`,
+`style.css`, `script.js` and `robot3d.js`.
+
+Mode: Experience. Direction contract: `.impeccable/surfaces/home-html.md` (pinned by the user to the
+motion and graphic treatment of a product-release edition page; techniques only, no borrowed brand).
+
+## Colour
+
+| Token | Value | Use |
+|---|---|---|
+| `--paper` | `#e6e5da` | Torn paper, the ledger; same fill as `img/torn-*.svg` |
+| `--paper-hi` | `#f6f5ee` | Paper fibre along torn edges, code chips |
+| `--ink` | `#23221a` | Text on paper (13.9:1) |
+| `--ink-2` | `#4f4e43` | Secondary text on paper (6.4:1) |
+| `--night` | `#0d0e11` | Behind the canvas, cover box, door ground |
+
+Over paintings, text is white. Legibility comes from the canvas itself: a bottom-up and a left-right
+darkening are painted under every chapter word, and `data-dim` darkens busy paintings further.
+
+## Type
+
+| Role | Face | Setting |
+|---|---|---|
+| Chapter words | Host Grotesk 650 | `clamp(64px, 13.4vw, 220px)`, line-height 0.84, tracking -0.04em |
+| Chapter lines, subheads | Alegreya italic 400 | `clamp(28px, 3.25vw, 52px)` |
+| Swash initial | Pinyon Script | 2.05em of the line, dropped 0.2em |
+| UI and body | Host Grotesk 400–650 | 15.5px body on paper |
+| Readout, code | system monospace | 12.5px, tabular |
+
+All self-hosted with OFL licences in `fonts/`.
+
+## Components
+
+- **Stage** (`canvas#stage`): fixed, full viewport. The active scene is the last `.scene` whose top is
+  above the bottom of the viewport. Each scene names its painting (`data-art`), focal point
+  (`data-focus`), zoom target (`data-zoom`) and dimming (`data-dim`).
+- **Opener**: 190vh. Word starts at 92vh, line 34vh below it, painting credit bottom-right.
+- **Paper**: torn SVG edges as `::before`/`::after` with a soft drop shadow; left padding equals the
+  rail's gutter (`--gut`).
+- **Feature**: a plate (crop of the chapter painting via `--crop`/`--at`) with a real screenshot
+  floating on it, a bold title, light text, an italic serif note, outline pills for links.
+- **Cloud**: the stack words in Alegreya italic, absolutely placed, drifting at per-word rates (`--d`).
+- **Rail**: chapter list with roman numerals, bottom-left; it starts inside the cover box and travels
+  to its corner. White over paintings, ink over paper. On phones it collapses to the current chapter.
+- **Drive**: 380vh with a sticky stage; three.js renders `robot/robot.glb` on a field patch, driven by
+  a recorded run of `robot.mjs`, with a live readout (x, y, θ, error, speed).
+- **Ledger**: a paper sheet over the inverted ink drawing, two dense columns of smaller things.
+- **Doors**: Art (painting) and Film (looping clip on hover) linking the other two portfolios.
+
+## Motion
+
+Smooth scroll is Lenis (`lerp 0.085`). Everything else is driven by scroll position, not time:
+
+- painting zoom toward the focal point, eased out over the scene;
+- a warm light bloom covers the cut from the cover to chapter I;
+- the charcoal-to-colour turn in chapter IV: 122 WebP frames of an AI clip (MiniMax H3 Max via
+  Creative Claw, first and last frames are Dylan's two paintings), scrubbed while the chapter holds;
+- screenshots settle 70px onto their plates; cloud words drift at their own rates;
+- the robot drives, lifts its arm at 74–88%, and the camera cranes up at the end.
+
+UI transitions use `cubic-bezier(0.22, 1, 0.36, 1)` at 200–400ms. Reduced motion: no Lenis, no zoom,
+bloom, drift or rail travel; the turn and the drive still follow the scrollbar.
+
+## Rasters and provenance
+
+- `art/`: Dylan's paintings, from art-portfolio.dylanduan2010.dev; `life-after-effects-ink.webp` is an
+  inverted, desaturated derivative.
+- `shots/`: captured from each project's live site.
+- `film/ascend.*`: from media-portfolio.dylanduan2010.dev. `film/morph/`: the AI clip above.
+- `robot/robot.glb`: built by `robot/make-robot.py` in Blender.

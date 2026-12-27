@@ -4,246 +4,345 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Dylan Duan</title>
-  <meta name="description" content="Dylan Duan writes software and draws and paints by hand. Projects, artwork and the awards they won, including a gold medal at the Carrousel du Louvre in 2026.">
-  <meta name="color-scheme" content="light dark">
-  <link rel="preload" href="fonts/cooper-hewitt-400.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="description" content="Dylan Duan, Coding Version: AI tools you can actually use, robot code for VEX team 77174A, learning sites and software for other people, told over his own paintings.">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#0d0e11">
+  <link rel="preload" href="fonts/host-grotesk-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="fonts/alegreya-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="art/recurrence.webp" as="image">
   <link rel="stylesheet" href="style.css">
   <link rel="icon" href="favicon.ico" sizes="32x32">
   <link rel="icon" type="image/svg+xml" href="favicon.svg">
   <link rel="apple-touch-icon" href="apple-touch-icon.png">
   <link rel="manifest" href="site.webmanifest">
+  <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
   <script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+<a class="skip" href="#ai">Skip to the projects</a>
 
-<header class="masthead">
-  <a href="#top" class="masthead-name">Dylan Duan</a>
-  <nav aria-label="Sections">
-    <a href="#software">Software</a>
-    <a href="#art">Art</a>
-    <a href="#contact">Contact</a>
-    <span class="nav-mark" aria-hidden="true"></span>
+<canvas class="stage" id="stage" aria-hidden="true"></canvas>
+
+<header class="top">
+  <a class="edition" href="#top">Dylan Duan<span>Coding Version</span></a>
+  <nav class="top-links" aria-label="Elsewhere">
+    <a class="top-link" href="https://github.com/Kiddo4993">GitHub</a>
+    <a class="pill pill-solid" href="#elsewhere">Say hi</a>
   </nav>
 </header>
 
+<nav class="rail" aria-label="Chapters">
+  <p class="rail-now" aria-hidden="true"><span data-rail-now>Cover</span></p>
+  <ol>
+    <li><a href="#ai" data-chapter="ai">AI tools<span>I</span></a></li>
+    <li><a href="#robots" data-chapter="robots">Robots<span>II</span></a></li>
+    <li><a href="#learning" data-chapter="learning">Learning<span>III</span></a></li>
+    <li><a href="#people" data-chapter="people">For people<span>IV</span></a></li>
+    <li><a href="#else" data-chapter="else">Everything else<span>V</span></a></li>
+    <li><a href="#elsewhere" data-chapter="elsewhere">Elsewhere<span>VI</span></a></li>
+  </ol>
+</nav>
+
 <main id="top">
 
-  <section class="hero">
-    <div class="hero-text">
-      <!-- avoid-ai-design-ignore: K7 (style.css has a global :focus-visible ring) -->
-      <!-- avoid-ai-design-ignore: SD5 (each phrase is masked for the load-in; no word is accented) -->
-      <h1><span class="keep"><span>I'm Dylan Duan.</span></span> <span class="keep"><span>I build software,</span></span> <span class="keep"><span>and I draw and paint</span></span> <span class="keep"><span>by hand.</span></span></h1>
-      <p>I mostly learned to code by breaking stuff until it worked. These days that means web apps, iOS apps, things wired up to AI APIs, and robot code for my VEX team, 77174A “Holy Airball!”.</p>
-      <p>Off the screen I work in ink, gouache and charcoal. Somehow some of it ended up hanging in the Louvre.</p>
-      <p class="hero-links">
-        <a href="https://github.com/Kiddo4993">GitHub</a>
-        <a href="https://www.instagram.com/dylan_duan2010/">Instagram</a>
-        <a href="mailto:dylanduancanada@gmail.com">Email</a>
-      </p>
+  <!-- COVER -->
+  <section class="cover scene" data-art="wolf" data-focus="0.62,0.46" data-zoom="1.32" style="--art:url(art/recurrence.webp)" aria-labelledby="edition-title">
+    <div class="cover-box">
+      <h1 class="cover-title" id="edition-title">Dylan Duan <span>Coding Version</span></h1>
+      <p>Everything I shipped this year: AI tools, robot code, learning sites and things for other people. Most of it runs in your browser, and most of it is open source.</p>
+      <p class="cover-curl">In a terminal? <code>curl -sL portfolio-v2-psi-seven.vercel.app</code></p>
+      <div class="rail-slot" aria-hidden="true"></div>
     </div>
-
-    <figure class="work work--hero">
-      <button class="work-view" type="button" aria-label="View Recurrence Between Two Best Friends larger">
-        <img src="img/recurrence.webp" width="1004" height="1400" fetchpriority="high"
-             alt="A huge wolf drawn in white constellation lines on black paper, bowing its head toward a small figure who reaches up to it.">
-      </button>
-      <figcaption class="label">
-        <p class="label-title"><cite>Recurrence Between Two Best Friends</cite></p>
-        <p class="label-medium">White ink and gouache on black paper</p>
-        <p>Gold medal, 4th International Art Games, Carrousel du Louvre, Paris, January 2026</p>
-      </figcaption>
-    </figure>
+    <p class="credit">Cover: <cite>Recurrence Between Two Best Friends</cite>, white ink and gouache on black paper, by me. Gold medal, Carrousel du Louvre, 2026.</p>
   </section>
 
-  <section id="software" class="section">
-    <h2>Software</h2>
-    <p class="section-intro">Things I've built, roughly newest first. Anything with an “Open” link runs in your browser.</p>
+  <!-- I. AI TOOLS -->
+  <section class="chapter" id="ai" data-chapter="ai" aria-labelledby="ai-word">
+    <header class="opener scene" data-art="khwarizmi" data-focus="0.36,0.3" data-zoom="1.22" data-bloom style="--art:url(art/al-khwarizmi.webp)">
+      <h2 class="word" id="ai-word">AI tools</h2>
+      <p class="line"><span class="swash">I</span> build AI tools you can actually use.</p>
+      <p class="credit"><cite>The Legacy of al-Khwarizmi</cite>, charcoal. His name is where the word “algorithm” comes from.</p>
+    </header>
 
-    <article class="work work--feature">
-      <a class="feature-shot" href="https://spark-vex-app.vercel.app">
-        <img src="img/sparkvex.webp" width="1280" height="800" loading="lazy"
-             alt="The SparkVEX home page: a sample ranking table of VEX teams with Bayesian ratings and confidence bars.">
-      </a>
-      <div class="label">
-        <h3 class="label-title"><cite>SparkVEX</cite>, 2026</h3>
-        <p class="label-medium">TypeScript, Next.js, PostgreSQL, Prisma</p>
-        <p>Upload a Tournament Manager file from a VEX event and get Bayesian ratings for every team, with how sure the model is about each one. We use it to pick alliance partners.</p>
-        <p class="label-note">It predicted our final rank to within 2%.</p>
-        <p class="label-links"><a href="https://spark-vex-app.vercel.app">Open SparkVEX</a> <a href="https://github.com/Kiddo4993/Spark-Vex-App">Source</a></p>
+    <div class="paper">
+      <h3 class="sub"><span class="swash">S</span>creenshot it, get unstuck</h3>
+
+      <div class="spread">
+        <article class="project feature feature-lead" id="fixel" data-wp="60,30">
+          <figure class="plate" style="--crop:url(art/al-khwarizmi.webp); --at:82% 38%">
+            <img class="plate-ui" src="shots/fixel.webp" alt="The Fixel website: Screenshot what you're stuck on. Read the fix in your terminal." width="1440" height="900" loading="lazy">
+          </figure>
+          <h3 class="project-title"><cite>Fixel</cite></h3>
+          <p>Screenshot whatever you're stuck on and get unstuck. A macOS terminal AI with memory and a built-in editor. Bring your own Claude, Gemini or GPT key.</p>
+          <p class="project-stack">Python</p>
+          <p class="project-year"><time>2026</time></p>
+          <p class="project-links"><a class="pill" href="https://kiddo4993.github.io/fixel/">Website <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a> <a class="pill" href="https://github.com/Kiddo4993/fixel">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+        </article>
+
+        <div class="spread-side">
+          <article class="project feature" id="train-ai" data-wp="60,66">
+            <figure class="plate plate-short" style="--crop:url(art/al-khwarizmi.webp); --at:12% 88%">
+              <img class="plate-ui" src="shots/train-ai.webp" alt="The train-ai-from-scratch live demo: draw a digit and a model trained in the browser guesses it." width="1440" height="900" loading="lazy">
+            </figure>
+            <h3 class="project-title"><cite>Train AI From Scratch</cite></h3>
+            <p>Learn the five main ways AI gets trained by training six small models yourself, on a laptop, in minutes.</p>
+            <p class="project-stack">Python, PyTorch</p>
+            <p class="project-year"><time>2026</time></p>
+            <p class="project-links"><a class="pill" href="https://kiddo4993.github.io/train-ai-from-scratch/">Open <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a> <a class="pill" href="https://github.com/Kiddo4993/train-ai-from-scratch">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+          </article>
+
+          <div class="feature feature-text">
+            <h3 class="project-title"><cite>THP</cite>, the Task Handoff Protocol</h3>
+            <p class="feature-p">Route one task spec to whichever AI backend fits it best on cost, latency and past success: Claude, Gemini, anything OpenAI-compatible, or a local Ollama model.</p>
+            <p class="feature-stack">TypeScript</p>
+            <p class="feature-links"><a class="pill" href="https://github.com/Kiddo4993/Plugin">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+          </div>
+
+          <div class="feature feature-text">
+            <h3 class="project-title"><cite>doc-mode</cite></h3>
+            <p class="feature-p">A Claude Code mod that makes terminal replies read like a well-set document instead of a wall of text.</p>
+            <p class="feature-stack">TypeScript</p>
+            <p class="feature-links"><a class="pill" href="https://github.com/Kiddo4993/doc-mode">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+          </div>
+        </div>
       </div>
-    </article>
 
-    <div class="label-grid">
-      <article class="label">
-        <h3 class="label-title"><cite>Star Trek Lab</cite>, 2026</h3>
-        <p class="label-medium">TypeScript, Next.js</p>
-        <p>A physics lab built around Star Trek. Drag the numbers, make a guess, and watch the graphs redraw.</p>
-        <p class="label-links"><a href="https://star-trek-lab.vercel.app">Open</a> <a href="https://github.com/Kiddo4993/Star-Trek-Lab">Source</a></p>
-      </article>
-
-      <article class="label">
-        <h3 class="label-title"><cite>Train AI From Scratch</cite>, 2026</h3>
-        <p class="label-medium">Python, PyTorch</p>
-        <p>Learn the five main ways AI gets trained by training six small models yourself, on a laptop, in minutes.</p>
-        <p class="label-links"><a href="https://kiddo4993.github.io/train-ai-from-scratch/">Open</a> <a href="https://github.com/Kiddo4993/train-ai-from-scratch">Source</a></p>
-      </article>
-
-      <article class="label">
-        <h3 class="label-title"><cite>Fixel</cite>, 2026</h3>
-        <p class="label-medium">Python</p>
-        <p>Screenshot whatever you're stuck on and get unstuck. A macOS terminal AI with memory and a built-in editor. Bring your own Claude, Gemini or GPT key.</p>
-        <p class="label-links"><a href="https://kiddo4993.github.io/fixel/">Website</a> <a href="https://github.com/Kiddo4993/fixel">Source</a></p>
-      </article>
-
-      <article class="label">
-        <h3 class="label-title"><cite>Wipeout-Core</cite>, 2026</h3>
-        <p class="label-medium">C++, PROS</p>
-        <p>Odometry and PID motion for VEX V5 robots. Every formula is written out and explained from scratch instead of copied from a library.</p>
-        <p class="label-links"><a href="https://github.com/Kiddo4993/Wipeout-Core">Source</a></p>
-      </article>
-
-      <article class="label">
-        <h3 class="label-title"><cite>Maîtrise</cite>, 2026</h3>
-        <p class="label-medium">TypeScript</p>
-        <p>French from A1 to C1: a skill tree, fourteen kinds of exercise, speech recognition and spaced repetition.</p>
-        <p class="label-links"><a href="https://french-app-xi.vercel.app">Open</a> <a href="https://github.com/Kiddo4993/FrenchApp">Source</a></p>
-      </article>
-
-      <article class="label">
-        <h3 class="label-title"><cite>Lineage</cite>, 2026</h3>
-        <p class="label-medium">TypeScript, React</p>
-        <p>Learn to draw in 45 days, with a lesson a day, AI feedback on what you draw, and a streak to keep.</p>
-        <p class="label-links"><a href="https://lineage-ruddy.vercel.app">Open</a> <a href="https://github.com/Kiddo4993/Lineage">Source</a></p>
-      </article>
-
-      <article class="label">
-        <h3 class="label-title"><cite>Sanctum</cite>, 2026</h3>
-        <p class="label-medium">JavaScript, Expo, OpenAI, ElevenLabs</p>
-        <p>A calm Bible verse scroller for iOS and Android, with AI-written meanings, narration, saved verses and friends.</p>
-        <p class="label-links"><a href="https://bible-quote-scroller-rn.vercel.app">Open</a> <a href="https://github.com/Kiddo4993/Sanctum">Source</a></p>
-      </article>
-
-      <article class="label">
-        <h3 class="label-title"><cite>SaintThunderBird Tutoring</cite>, 2025</h3>
-        <p class="label-medium">JavaScript, Node.js, Zoom API</p>
-        <p>A tutoring platform for a non-profit that works with First Nations students. Dashboards for students and tutors, Zoom links made automatically, and an admin side.</p>
-        <p class="label-links"><a href="https://saint-thunder-bird-tutoring-xi.vercel.app">Open</a></p>
-      </article>
+      <div class="cloud" aria-label="What these are built with">
+        <ul>
+          <li style="--x:8%;  --y:12%; --s:1.9; --d:-40">PyTorch</li>
+          <li style="--x:58%; --y:4%;  --s:1.2; --d:60">screenshot in, fix out</li>
+          <li style="--x:30%; --y:26%; --s:2.6; --d:-90">spaced repetition</li>
+          <li style="--x:72%; --y:30%; --s:1.5; --d:30">Bayesian ratings</li>
+          <li style="--x:4%;  --y:46%; --s:1.3; --d:80">odometry</li>
+          <li style="--x:44%; --y:52%; --s:2.1; --d:-30">PID, tuned by hand</li>
+          <li style="--x:80%; --y:58%; --s:1.1; --d:110">Expo</li>
+          <li style="--x:16%; --y:72%; --s:1.6; --d:-70">speech recognition</li>
+          <li style="--x:60%; --y:78%; --s:1.4; --d:50">Zoom API</li>
+          <li style="--x:34%; --y:90%; --s:1.2; --d:-20">Prisma</li>
+          <li style="--x:86%; --y:86%; --s:1.8; --d:-120">Claude</li>
+        </ul>
+      </div>
     </div>
-
-    <h3 class="minor-head">Smaller things</h3>
-    <ul class="minor">
-      <li><a href="https://github.com/Kiddo4993/Discord-Bot-Imbued-With-AI-Claude-API-">Discord bot</a> on the Claude API, prompted so hard it acts like an actual unhinged person instead of a polite assistant.</li>
-      <li><a href="https://github.com/Kiddo4993/Clash-Royale-Website-with-API-KEYS">Clash Royale tracker</a> that pulls card stats from the official API and saves decks. Current deck: Miner Poison. Yes, I'm that guy.</li>
-      <li><a href="https://github.com/Kiddo4993/FutureMe-Venturelift">FutureMe VentureLift</a>, a hackathon project that matches students with mentors and simulates running a startup.</li>
-      <li><a href="https://vocabapp-seven.vercel.app">Vocab Lab</a>, an offline vocabulary trainer with its own review scheduler and no backend.</li>
-      <li><a href="https://github.com/Kiddo4993/Gym-App-IOS">Gym tracker</a> in SwiftUI with a push, pull and legs split, progression charts and a home-screen widget.</li>
-    </ul>
   </section>
 
-  <section id="art" class="section">
-    <h2>Drawings and paintings</h2>
-    <p class="section-intro read">All of it is physical: ink, gouache, charcoal and acrylic. No digital layers and no AI. Click a piece to see it larger.</p>
+  <!-- II. ROBOTS -->
+  <section class="chapter" id="robots" data-chapter="robots" aria-labelledby="robots-word">
+    <header class="opener scene" data-art="street" data-focus="0.55,0.55" data-zoom="1.18" data-dim="0.5" style="--art:url(art/street-corner.webp)">
+      <h2 class="word" id="robots-word">Robots</h2>
+      <p class="line"><span class="swash">R</span>obot code for my VEX team, 77174A “Holy Airball!”, and the tools we scout with.</p>
+      <p class="credit"><cite>Street Corner</cite>, gouache and acrylic. A city in a hurry.</p>
+    </header>
 
-    <div class="pair">
-      <p class="pair-note">The same winter afternoon, twice: first in charcoal, then again in colour.</p>
-      <figure class="work">
-        <button class="work-view" type="button" aria-label="View A Door to Friendship larger">
-          <img src="img/door-to-friendship.webp" width="1200" height="915" loading="lazy"
-               alt="Charcoal drawing of friends in a snowball fight on a path under bare winter trees, pale light coming through the branches.">
-        </button>
-        <figcaption class="label">
-          <p class="label-title"><cite>A Door to Friendship</cite></p>
-          <p class="label-medium">Charcoal and white on paper</p>
-          <p>Bronze award, 24th Canada International Children's Art Festival, Toronto, August 2026</p>
-        </figcaption>
-      </figure>
-      <figure class="work">
-        <button class="work-view" type="button" aria-label="View Friendship in Colour larger">
-          <img src="img/friendship-in-colour.webp" width="1200" height="956" loading="lazy"
-               alt="Acrylic painting of the same snowball fight in golden light with violet snow and teal leaves, a fox watching from the corner.">
-        </button>
-        <figcaption class="label">
-          <p class="label-title"><cite>Friendship in Colour</cite></p>
-          <p class="label-medium">Acrylic on canvas</p>
-          <p>First prize, 14th Youth World Cup Painting Competition, in support of UNICEF Canada, August 2026</p>
-        </figcaption>
-      </figure>
+    <div class="drive scene" data-art="street" data-focus="0.55,0.55" data-zoom="1.18" data-dim="0.62">
+      <div class="drive-sticky">
+        <canvas class="drive-gl" id="robot-gl" aria-hidden="true"></canvas>
+        <div class="drive-copy">
+          <p class="drive-title">Wipeout-Core, driving</p>
+          <p class="drive-text">This robot runs the same move-to-point controller as my team's code: PID on distance, PD on heading. Scroll to drive it.</p>
+          <dl class="readout" aria-hidden="true">
+            <div><dt>x</dt><dd data-r="x">0.0 in</dd></div>
+            <div><dt>y</dt><dd data-r="y">0.0 in</dd></div>
+            <div><dt>θ</dt><dd data-r="t">0°</dd></div>
+            <div><dt>error</dt><dd data-r="e">0.0 in</dd></div>
+            <div><dt>speed</dt><dd data-r="v">0 in/s</dd></div>
+          </dl>
+        </div>
+        <p class="drive-hint" aria-hidden="true">The arm lifts when it gets there.</p>
+      </div>
     </div>
 
-    <div class="art-grid">
-      <figure class="work">
-        <button class="work-view" type="button" aria-label="View The Legacy of al-Khwarizmi larger">
-          <img src="img/al-khwarizmi.webp" width="1200" height="974" loading="lazy"
-               alt="Charcoal drawing of the scholar al-Khwarizmi in his study, surrounded by an armillary sphere, star charts, a map, numerals and a book showing x² + 10x = 39.">
-        </button>
-        <figcaption class="label">
-          <p class="label-title"><cite>The Legacy of al-Khwarizmi</cite></p>
-          <p class="label-medium">Charcoal and white on paper</p>
-          <p>Finalist, ArtEffect Summer Competition 2026, Lowell Milken Center for Unsung Heroes</p>
-          <p class="label-note">His book gave us the word “algebra”, and his name became “algorithm”. The open book shows x² + 10x = 39, solved by completing the square.</p>
-        </figcaption>
-      </figure>
-
-      <figure class="work">
-        <button class="work-view" type="button" aria-label="View Street Corner larger">
-          <img src="img/street-corner.webp" width="902" height="1200" loading="lazy"
-               alt="Gouache painting of a crowded city street corner at dusk: a man in a yellow coat rushes forward as papers fly, while an old man sits and rests.">
-        </button>
-        <figcaption class="label">
-          <p class="label-title"><cite>Street Corner</cite></p>
-          <p class="label-medium">Gouache and acrylic on canvas</p>
-          <p>Silver award, 23rd Canada International Children's Art Festival, Toronto, August 2025</p>
-        </figcaption>
-      </figure>
-
-      <figure class="work">
-        <button class="work-view" type="button" aria-label="View Life After-Effects larger">
-          <img src="img/life-after-effects.webp" width="821" height="1200" loading="lazy"
-               alt="Dense pen and ink drawing of huge figures falling from the sky onto a wrecked city around a dark globe.">
-        </button>
-        <figcaption class="label">
-          <p class="label-title"><cite>Life After-Effects</cite></p>
-          <p class="label-medium">Pen and ink on paper</p>
-          <p>Silver award, 22nd Canada International Children's Art Festival, Toronto, August 2024</p>
-          <p class="label-note">Straight ink, no pencil sketch first.</p>
-        </figcaption>
-      </figure>
+    <div class="paper">
+      <h3 class="sub"><span class="swash">S</span>couting, then driving</h3>
+      <div class="spread">
+        <article class="project feature feature-lead" id="sparkvex" data-wp="24,30">
+          <figure class="plate" style="--crop:url(art/street-corner.webp); --at:30% 70%">
+            <img class="plate-ui" src="shots/sparkvex.webp" alt="The SparkVEX home page: a sample ranking table of VEX teams with Bayesian ratings and confidence bars." width="1440" height="900" loading="lazy">
+          </figure>
+          <h3 class="project-title"><cite>SparkVEX</cite></h3>
+          <p>Upload a Tournament Manager file from a VEX event and get Bayesian ratings for every team, with how sure the model is about each one. We use it to pick alliance partners.</p>
+          <p class="project-note">It predicted our final rank to within 2%.</p>
+          <p class="project-stack">TypeScript, Next.js, PostgreSQL, Prisma</p>
+          <p class="project-year"><time>2026</time></p>
+          <p class="project-links"><a class="pill" href="https://spark-vex-app.vercel.app">Open SparkVEX <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a> <a class="pill" href="https://github.com/Kiddo4993/Spark-Vex-App">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+        </article>
+        <div class="spread-side">
+          <article class="project feature feature-text" id="wipeout-core" data-wp="24,66">
+            <h3 class="project-title"><cite>Wipeout-Core</cite></h3>
+            <p>Odometry and PID motion for VEX V5 robots. Every formula is written out and explained from scratch instead of copied from a library.</p>
+            <p class="project-note">The robot in the <a href="#elsewhere">terminal version</a> runs a small JavaScript cousin of it.</p>
+            <p class="project-stack">C++, PROS</p>
+            <p class="project-year"><time>2026</time></p>
+            <p class="project-links"><a class="pill" href="https://github.com/Kiddo4993/Wipeout-Core">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+          </article>
+        </div>
+      </div>
     </div>
-
-    <p class="art-more">The story behind each piece, and the certificates, are on my <a href="https://art-portfolio.dylanduan2010.dev/">art portfolio</a>.</p>
   </section>
 
-  <section id="contact" class="section section--contact">
-    <h2>Contact</h2>
-    <p>If you want to build something, team up for a hackathon, or just talk about code and art, send me a message.</p>
-    <dl class="contact">
-      <dt>Email</dt><dd><a href="mailto:dylanduancanada@gmail.com">dylanduancanada@gmail.com</a></dd>
-      <dt>Code</dt><dd><a href="https://github.com/Kiddo4993">github.com/Kiddo4993</a></dd>
-      <dt>Art</dt><dd><a href="https://www.instagram.com/dylan_duan2010/">@dylan_duan2010</a> on Instagram</dd>
-    </dl>
+  <!-- III. LEARNING -->
+  <section class="chapter" id="learning" data-chapter="learning" aria-labelledby="learning-word">
+    <header class="opener scene" data-art="charcoal" data-focus="0.5,0.4" data-zoom="1.16" style="--art:url(art/door-to-friendship.webp)">
+      <h2 class="word" id="learning-word">Learning</h2>
+      <p class="line"><span class="swash">S</span>ites for learning things by poking at them: physics, French and drawing.</p>
+      <p class="credit"><cite>A Door to Friendship</cite>, charcoal and white. Bronze, Canada International Children's Art Festival, 2026.</p>
+    </header>
+
+    <div class="paper">
+      <h3 class="sub"><span class="swash">D</span>rag the numbers, make a guess</h3>
+      <div class="spread">
+        <article class="project feature feature-lead" id="star-trek-lab" data-wp="96,30">
+          <figure class="plate" style="--crop:url(art/door-to-friendship.webp); --at:50% 20%">
+            <img class="plate-ui" src="shots/star-trek-lab.webp" alt="Star Trek Lab: a lab notebook page on graph paper asking how long a probe takes to fall to the centre of Vulcan." width="1440" height="900" loading="lazy">
+          </figure>
+          <h3 class="project-title"><cite>Star Trek Lab</cite></h3>
+          <p>A physics lab built around Star Trek. Drag the numbers, make a guess, and watch the graphs redraw.</p>
+          <p class="project-stack">TypeScript, Next.js</p>
+          <p class="project-year"><time>2026</time></p>
+          <p class="project-links"><a class="pill" href="https://star-trek-lab.vercel.app">Open <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a> <a class="pill" href="https://github.com/Kiddo4993/Star-Trek-Lab">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+        </article>
+        <div class="spread-side">
+          <article class="project feature" id="maitrise" data-wp="96,66">
+            <figure class="plate plate-short" style="--crop:url(art/door-to-friendship.webp); --at:10% 80%">
+              <img class="plate-ui" src="shots/maitrise.webp" alt="Maîtrise, a French learning app: a skill tree of lessons from A1 upward." width="1440" height="900" loading="lazy">
+            </figure>
+            <h3 class="project-title"><cite>Maîtrise</cite></h3>
+            <p>French from A1 to C1: a skill tree, fourteen kinds of exercise, speech recognition and spaced repetition.</p>
+            <p class="project-stack">TypeScript</p>
+            <p class="project-year"><time>2026</time></p>
+            <p class="project-links"><a class="pill" href="https://french-app-xi.vercel.app">Open <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a> <a class="pill" href="https://github.com/Kiddo4993/FrenchApp">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+          </article>
+          <article class="project feature" id="lineage" data-wp="96,102">
+            <figure class="plate plate-short" style="--crop:url(art/door-to-friendship.webp); --at:90% 60%">
+              <img class="plate-ui" src="shots/lineage.webp" alt="Lineage: learn to draw in 45 days, with a Start Learning button and today's lesson." width="1440" height="900" loading="lazy">
+            </figure>
+            <h3 class="project-title"><cite>Lineage</cite></h3>
+            <p>Learn to draw in 45 days, with a lesson a day, AI feedback on what you draw, and a streak to keep.</p>
+            <p class="project-stack">TypeScript, React</p>
+            <p class="project-year"><time>2026</time></p>
+            <p class="project-links"><a class="pill" href="https://lineage-ruddy.vercel.app">Open <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a> <a class="pill" href="https://github.com/Kiddo4993/Lineage">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+          </article>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IV. FOR PEOPLE: the charcoal turns to colour -->
+  <section class="chapter" id="people" data-chapter="people" aria-labelledby="people-word">
+    <header class="opener opener-turn scene" data-art="morph" data-focus="0.5,0.45" data-zoom="1.06" style="--art:url(art/door-to-friendship-colour.webp)">
+      <div class="turn-sticky">
+        <h2 class="word" id="people-word">For people</h2>
+        <p class="line"><span class="swash">S</span>oftware for people who aren't me: a tutoring non-profit, a Leo Club, and anyone who wants a calmer phone.</p>
+        <p class="credit"><cite>Friendship in Colour</cite>, acrylic: the same snowball fight, painted again. First prize, Youth World Cup Painting Competition, 2026.</p>
+      </div>
+    </header>
+
+    <div class="paper">
+      <h3 class="sub"><span class="swash">B</span>uilt for someone else</h3>
+      <div class="spread">
+        <article class="project feature feature-lead" id="saintthunderbird" data-wp="132,66">
+          <figure class="plate" style="--crop:url(art/door-to-friendship-colour.webp); --at:70% 30%">
+            <img class="plate-ui" src="shots/saintthunderbird.webp" alt="The Saint Thunderbird Tutoring home page: the name in gold over a dark starry background." width="1440" height="900" loading="lazy">
+          </figure>
+          <h3 class="project-title"><cite>SaintThunderBird Tutoring</cite></h3>
+          <p>A tutoring platform for a non-profit that works with First Nations students. Dashboards for students and tutors, Zoom links made automatically, and an admin side.</p>
+          <p class="project-stack">JavaScript, Node.js, Zoom API</p>
+          <p class="project-year"><time>2025</time></p>
+          <p class="project-links"><a class="pill" href="https://saint-thunder-bird-tutoring-xi.vercel.app">Open <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+        </article>
+        <div class="spread-side">
+          <article class="project feature feature-text" id="sanctum" data-wp="132,30">
+            <h3 class="project-title"><cite>Sanctum</cite></h3>
+            <p>A calm Bible verse scroller for iOS and Android, with AI-written meanings, narration, saved verses and friends.</p>
+            <p class="project-stack">JavaScript, Expo, OpenAI, ElevenLabs</p>
+            <p class="project-year"><time>2026</time></p>
+            <p class="project-links"><a class="pill" href="https://bible-quote-scroller-rn.vercel.app">Open <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a> <a class="pill" href="https://github.com/Kiddo4993/Sanctum">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+          </article>
+          <div class="feature">
+            <figure class="plate plate-short" style="--crop:url(art/door-to-friendship-colour.webp); --at:8% 90%">
+              <img class="plate-ui" src="shots/leoclub.webp" alt="The Richmond Lahoo Leo Club website: the club's lion crest over a dark blue background." width="1440" height="900" loading="lazy">
+            </figure>
+            <h3 class="project-title"><cite>Richmond Lahoo Leo Club</cite></h3>
+            <p class="feature-p">The club's website: what they do, who's in it and how to join.</p>
+            <p class="feature-stack">HTML</p>
+            <p class="feature-links"><a class="pill" href="https://leo-club-seven.vercel.app">Open <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a> <a class="pill" href="https://github.com/Kiddo4993/LeoClub">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- V. EVERYTHING ELSE -->
+  <section class="chapter chapter-ink" id="else" data-chapter="else" aria-labelledby="else-word">
+    <div class="ink scene" data-art="ink" data-focus="0.5,0.4" data-zoom="1.1">
+      <div class="ledger">
+        <h2 class="ledger-word" id="else-word">Everything else</h2>
+        <p class="ledger-line"><span class="swash">S</span>maller things, and two that aren't out yet.</p>
+
+        <ul class="minor" id="smaller-things" data-wp="60,102" aria-label="Smaller things">
+          <li><a href="https://github.com/Kiddo4993/Discord-Bot-Imbued-With-AI-Claude-API-">Discord bot</a> on the Claude API, prompted so hard it acts like an actual unhinged person instead of a polite assistant.</li>
+          <li><a href="https://github.com/Kiddo4993/Clash-Royale-Website-with-API-KEYS">Clash Royale tracker</a> that pulls card stats from the official API and saves decks. Current deck: Miner Poison. Yes, I'm that guy.</li>
+          <li><a href="https://github.com/Kiddo4993/FutureMe-Venturelift">FutureMe VentureLift</a>, a hackathon project that matches students with mentors and simulates running a startup.</li>
+          <li><a href="https://vocabapp-seven.vercel.app">Vocab Lab</a>, an offline vocabulary trainer with its own review scheduler and no backend.</li>
+          <li><a href="https://github.com/Kiddo4993/Gym-App-IOS">Gym tracker</a> in SwiftUI with a push, pull and legs split, progression charts and a home-screen widget.</li>
+        </ul>
+        <ul class="minor-more" aria-label="One more">
+          <li><a href="https://pokemon-assignment-three.vercel.app">PokéBattle Arena</a>, a Pokémon battle game for web dev class. It plays in the browser.</li>
+        </ul>
+
+        <div class="unreleased">
+          <h3 class="unreleased-head">Not out yet, so no links</h3>
+          <article class="project">
+            <h3 class="project-title"><cite>Deep Underground</cite></h3>
+            <p>A survival horror roguelike for 1 to 4 players. You start at depth 6 and climb to the surface, crafting C4 while demons hunt you by sound.</p>
+            <p class="project-stack">Luau, Roblox Studio, Blender</p>
+          </article>
+          <article class="project">
+            <h3 class="project-title"><cite>Override VR Simulator</cite></h3>
+            <p>This season's VEX V5RC field, Override, rebuilt from the game manual so the team can practise and plan in a browser.</p>
+            <p class="project-stack">JavaScript, Three.js</p>
+          </article>
+        </div>
+      </div>
+      <p class="credit credit-ink"><cite>Life After-Effects</cite>, pen and ink, shown here inverted. Straight ink, no pencil sketch first.</p>
+    </div>
+  </section>
+
+  <!-- VI. ELSEWHERE -->
+  <section class="chapter elsewhere" id="elsewhere" data-chapter="elsewhere" aria-labelledby="elsewhere-word">
+    <div class="paper paper-last">
+      <h2 class="word word-ink" id="elsewhere-word">Elsewhere</h2>
+      <p class="line line-ink"><span class="swash">I</span> also paint and make films. They have their own sites.</p>
+
+      <div class="doors">
+        <a class="door" href="https://art-portfolio.dylanduan2010.dev">
+          <img class="door-media" src="art/door-to-friendship-colour.webp" alt="" width="1611" height="1283" loading="lazy">
+          <span class="door-name">Art</span>
+          <span class="door-url">art-portfolio.dylanduan2010.dev</span>
+        </a>
+        <a class="door" href="https://media-portfolio.dylanduan2010.dev">
+          <video class="door-media" src="film/ascend.mp4" poster="film/ascend.webp" muted loop playsinline preload="none" aria-hidden="true"></video>
+          <span class="door-name">Film</span>
+          <span class="door-url">media-portfolio.dylanduan2010.dev</span>
+        </a>
+      </div>
+
+      <div class="close">
+        <div class="close-col">
+          <h3 class="close-head">Say hi</h3>
+          <p>Email is fastest: <a href="mailto:dylanduancanada@gmail.com">dylanduancanada@gmail.com</a>. Code is on <a href="https://github.com/Kiddo4993">GitHub</a>, and drawings go on <a href="https://www.instagram.com/dylan_duan2010/">Instagram</a>.</p>
+        </div>
+        <div class="close-col">
+          <h3 class="close-head">The terminal edition</h3>
+          <p>This site has a second version that only exists in a terminal: a robot drives to every project and prints its run log.</p>
+          <p class="close-curl"><code id="termCmd">curl -sL portfolio-v2-psi-seven.vercel.app</code> <button class="pill" type="button" data-copy="termCmd">Copy</button></p>
+        </div>
+      </div>
+      <p class="colophon">Dylan Duan, Coding Version. Paintings and code by Dylan Duan. Type: Host Grotesk, Alegreya and Pinyon Script.</p>
+    </div>
   </section>
 
 </main>
 
-<footer class="colophon">
-  <p>Set in Cooper Hewitt, the typeface of the Smithsonian's design museum, with titles in Newsreader. The art photos are of the originals. Made by Dylan Duan, 2026.</p>
-</footer>
-
-<aside class="term" aria-label="Terminal version">
-  <button class="term-tab" type="button" popovertarget="termPop">Terminal version</button>
-  <div class="term-pop" id="termPop" popover>
-    <p class="term-lead">This site has a second version that only exists in a terminal. Paste this into Terminal:</p>
-    <div class="term-cmd"><code id="termCmd">curl -sL portfolio-v2-psi-seven.vercel.app</code><button class="term-copy" type="button" data-copy="termCmd">Copy</button></div>
-    <p class="term-note">Browsers get this page. Terminals get something stranger, with every project on it.</p>
-  </div>
-</aside>
-
-<dialog class="viewer" id="viewer" aria-label="Artwork">
-  <form method="dialog"><button class="viewer-close">Close</button></form>
-  <p id="viewerCaption" class="viewer-caption"></p>
-</dialog>
-
-<script src="script.js"></script>
+<script type="module" src="script.js"></script>
 </body>
 </html>

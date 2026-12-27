@@ -2,6 +2,42 @@
 
 All notable changes to this project will be documented here.
 
+## [2026-12-27] - Dylan Duan, Coding Version
+### Changed
+- The card pack is gone. The page is now an edition in six chapters, each opening on one of my paintings drawn on a fixed canvas that zooms toward its focal point as you scroll. The giant chapter word and a serif line scroll over it, then torn paper slides up with the projects.
+- Projects are feature blocks: a real screenshot floating on a crop of the chapter painting, the original description, an italic note and outline pills. The stack words drift in a cloud under chapter I.
+- The chapter list starts inside the cover box and travels down to become the rail; it turns ink over paper and white over paintings.
+- Smaller things and the two unreleased projects sit on a ledger over an inverted drawing.
+- The terminal version now lists the film site next to the art site; nothing else in its run changed.
+- New typefaces: Host Grotesk, Alegreya italic, Pinyon Script.
+
+### Added
+- Robots: a Blender-built VEX robot (`robot/make-robot.py`) rendered with three.js, driving a recorded run of `robot.mjs` as you scroll, with a live readout, an arm lift and a crane shot at the end.
+- For people: the charcoal snowball painting turns into the colour version through an AI-generated clip (122 frames, scrubbed by scroll).
+- A light bloom covers the cut from the cover to chapter I.
+- Elsewhere: doors to the art and film portfolios; the film door plays a clip on hover.
+- Smooth scrolling with Lenis.
+
+### Removed
+- The pack, binder, foil tilt and the scratch-off code card. (`cards/` and the old fonts are no longer used.)
+
+## [2026-12-26] - Software Only, as a Card Set
+### Changed
+- Art removed: drawings and paintings have their own site, linked from the top and from contact.
+- The page is now a 16-card set, *DD Series 2026*. It opens as a sealed foil pack; tearing the strip (drag, tap or the button) deals the four AI tools (Fixel, Train AI From Scratch, Lineage, Sanctum) into a fanned hand of holo cards.
+- Everything else lives in a binder, framed by kind of work: robots (orange), learning (teal), for other people (pink), small stuff (lilac). Projects that aren't out yet are sealed promo cards with no links.
+- Every card has its own coded illustration (`cards/make-art.py`), a stack line, the original description, its links and a set number.
+- Cards tilt toward the pointer on a small spring and the holo foil follows it. Reduced motion opens the pack straight away with no tilt; without JavaScript the cards are already out.
+- The terminal command is now on a scratch-off code card with Reveal and Copy.
+- Terminal version rewritten as a robot's run log: a PID move-to-point controller (`robot.mjs`) simulated in Node drives to every project, with the field and its path in braille and a verdict against the 15 s autonomous period. The build now reads the new card markup.
+- New typefaces: Anybody, Atkinson Hyperlegible Next and Martian Mono.
+
+### Added
+- Two unreleased projects: Deep Underground and Override VR Simulator.
+
+### Removed
+- Artwork, the artwork viewer, the art animations and the braille drawing of *Recurrence*.
+
 ## [2026-12-25] - Motion, Favicon and a Terminal Version
 ### Added
 - A second version of the site that only exists in a terminal: `curl -sL portfolio-v2-psi-seven.vercel.app` gets a storage-room catalogue (accession numbers, a staircase of projects, *Recurrence* in braille, 256 colours) instead of the page. `terminal/build.mjs` writes it from home.html's own labels; `vercel.json` sends it to curl, wget, HTTPie and xh.

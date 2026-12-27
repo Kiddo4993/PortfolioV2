@@ -1,0 +1,32 @@
+{
+  "name": "Coding Version",
+  "mode": "experience",
+  "direction": "edition-chapters",
+  "seed": "none (pinned)",
+  "surface": "home.html",
+  "colors": {
+    "paper": "#e6e5da",
+    "paperHi": "#f6f5ee",
+    "ink": "#23221a",
+    "ink2": "#4f4e43",
+    "night": "#0d0e11"
+  },
+  "type": {
+    "display": {
+      "family": "Host Grotesk",
+      "weight": 650
+    },
+    "serif": {
+      "family": "Alegreya",
+      "style": "italic"
+    },
+    "script": {
+      "family": "Pinyon Script"
+    }
+  },
+  "motion": {
+    "smoothScroll": "lenis lerp 0.085",
+    "ui": "cubic-bezier(0.22, 1, 0.36, 1)",
+    "signature": "AI charcoal-to-colour turn, scroll-scrubbed frames"
+  }
+}
