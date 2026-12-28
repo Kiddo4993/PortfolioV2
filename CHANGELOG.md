@@ -12,6 +12,7 @@ All notable changes to this project will be documented here.
 - New typefaces: Host Grotesk, Alegreya italic, Pinyon Script.
 
 ### Added
+- The cover painting comes alive as you scroll: an AI clip made from *Recurrence* (Muse Video 2 via Creative Claw), cut into 40 frames in `film/wolf/` and scrubbed on the stage.
 - An opening sequence: construction lines draw in around the cover box on black before the painting fades up.
 - Chapter transitions in WebGL (`stage.js`): the painting turns to line-work, an orb of light opens, it burns away into stars, and the next painting draws itself in from its own lines.
 - A much stronger scroll camera: each painting pushes in toward a face. Plates settle as they arrive; the word cloud has depth.

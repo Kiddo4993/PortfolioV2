@@ -24,7 +24,12 @@ const ART = {
   colour: "art/door-to-friendship-colour.webp",
   ink: "art/life-after-effects-ink.webp",
 };
-const MORPH_FRAMES = 122; // film/morph/f001…f122.webp, the AI-generated charcoal-to-colour turn
+// AI clips made from the paintings, cut into frames and scrubbed by scroll:
+// wolf, the cover painting coming alive; morph, the charcoal snowball fight turning to colour
+const SEQ = {
+  wolf: { dir: "film/wolf", n: 40, frames: [], requested: false, fallback: "wolf" },
+  morph: { dir: "film/morph", n: 122, frames: [], requested: false, fallback: "charcoal" },
+};
 const images = {};
 function load(key, src) {
   if (images[key]) return images[key];
@@ -35,35 +40,35 @@ function load(key, src) {
   img.onload = () => { dirty = true; };
   return img;
 }
-load("wolf", ART.wolf);
-
-const morph = [];
-let morphRequested = false;
-function loadMorph() {
-  if (morphRequested) return;
-  morphRequested = true;
-  // every 4th frame first so scrubbing works early, then fill in the rest
+function loadSeq(name) {
+  const q = SEQ[name];
+  if (q.requested) return;
+  q.requested = true;
+  // every 8th frame first so scrubbing works early, then fill in the rest
   const order = [];
-  for (let step of [8, 4, 2, 1]) for (let i = 0; i < MORPH_FRAMES; i += step) if (!order.includes(i)) order.push(i);
+  for (const step of [8, 4, 2, 1]) for (let i = 0; i < q.n; i += step) if (!order.includes(i)) order.push(i);
   let next = 0;
   const pump = () => {
     if (next >= order.length) return;
     const i = order[next++];
     const img = new Image();
     img.decoding = "async";
-    img.onload = () => { morph[i] = img; dirty = true; pump(); };
+    img.onload = () => { q.frames[i] = img; dirty = true; pump(); };
     img.onerror = pump;
-    img.src = `film/morph/f${String(i + 1).padStart(3, "0")}.webp`;
+    img.src = `${q.dir}/f${String(i + 1).padStart(3, "0")}.webp`;
   };
   for (let k = 0; k < 4; k++) pump();
 }
-function morphFrame(i) {
-  for (let d = 0; d < MORPH_FRAMES; d++) {
-    if (morph[i - d]) return morph[i - d];
-    if (morph[i + d]) return morph[i + d];
+function seqFrame(name, i) {
+  const f = SEQ[name].frames;
+  for (let d = 0; d < SEQ[name].n; d++) {
+    if (f[i - d]) return f[i - d];
+    if (f[i + d]) return f[i + d];
   }
   return null;
 }
+load("wolf", ART.wolf);
+loadSeq("wolf");
 
 const stageEl = $("#stage");
 let gl = null;
@@ -88,13 +93,16 @@ function measure() {
 }
 
 function artFor(scene, p) {
-  if (scene.art === "morph") {
-    loadMorph();
-    const t = easeInOut(clamp01((p - 0.1) / 0.72));
-    const f = morphFrame(Math.round(t * (MORPH_FRAMES - 1)));
-    return f ? { img: f, key: "morph" } : { img: load("charcoal", ART.charcoal), key: "charcoal" };
+  const seq = scene.el.dataset.seq;
+  if (seq) {
+    loadSeq(seq);
+    // the cover plays across its own scroll; the morph eases through the middle of its pinned stretch
+    const t = seq === "morph" ? easeInOut(clamp01((p - 0.1) / 0.72)) : clamp01(p / 0.8);
+    const f = seqFrame(seq, Math.round(t * (SEQ[seq].n - 1)));
+    if (f) return { img: f, key: seq };
+    return { img: load(SEQ[seq].fallback, ART[SEQ[seq].fallback]), key: SEQ[seq].fallback };
   }
-  return { img: load(scene.art, ART[scene.art]), key: scene.art };
+  return { img: load(scene.art, ART[scene.art] || ART[SEQ[scene.art]?.fallback]), key: scene.art };
 }
 
 function sceneState(i) {
@@ -165,7 +173,7 @@ function render(now) {
   live = fade < 1 || (t > 0 && t < 1) || Math.abs(panTo[0] - pan[0]) + Math.abs(panTo[1] - pan[1]) > 0.0002;
   // look ahead: start loading the next painting while this one is on screen
   const next = scenes[i + 1];
-  if (next) next.art === "morph" ? (cur.p > 0.2 && loadMorph()) : load(next.art, ART[next.art]);
+  if (next) next.el.dataset.seq ? (cur.p > 0.2 && loadSeq(next.el.dataset.seq)) : load(next.art, ART[next.art]);
 }
 
 function draw2d(a, fade) {

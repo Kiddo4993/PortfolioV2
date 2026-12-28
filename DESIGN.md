@@ -55,6 +55,8 @@ All self-hosted with OFL licences in `fonts/`.
 
 Smooth scroll is Lenis (`lerp 0.085`). Everything else is driven by scroll position, not time:
 
+- the cover painting itself moves: 40 frames of an AI clip of *Recurrence* (the wolf lowers its head to the
+  child) are scrubbed across the cover's scroll;
 - the opening: construction lines draw themselves around the cover box on black (SVG, 1.5s), then
   the box, the painting and the chrome arrive in that order;
 - the stage is a WebGL shader (`stage.js`): each painting pushes in toward a face (zoom up to 1.7) as
@@ -77,4 +79,5 @@ dissolve, drift or rail travel (paintings cut at the midpoint); the turn and the
   inverted, desaturated derivative.
 - `shots/`: captured from each project's live site.
 - `film/ascend.*`: from media-portfolio.dylanduan2010.dev. `film/morph/`: the AI clip above.
+  `film/wolf/`: *Recurrence* set in motion by Muse Video 2 (Creative Claw), first frame is the painting.
 - `robot/robot.glb`: built by `robot/make-robot.py` in Blender.
