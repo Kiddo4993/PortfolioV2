@@ -21,10 +21,10 @@
   <link rel="preload" href="fonts/alegreya-italic-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="art/recurrence.webp" as="image">
   <link rel="stylesheet" href="style.css">
-  <link rel="icon" href="favicon.ico?v=4" sizes="48x48">
-  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=4">
-  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=4">
-  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
+  <link rel="icon" href="favicon.ico?v=5" sizes="48x48">
+  <link rel="icon" type="image/svg+xml" href="favicon.svg?v=5">
+  <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=5">
+  <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=5">
   <link rel="manifest" href="site.webmanifest">
   <script type="importmap">{ "imports": { "three": "./vendor/three.module.min.js" } }</script>
   <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('intro-go')},2500)</script>
@@ -49,7 +49,7 @@
     <li><a href="#robots" data-chapter="robots">Robots<span>II</span></a></li>
     <li><a href="#learning" data-chapter="learning">Learning<span>III</span></a></li>
     <li><a href="#people" data-chapter="people">For people<span>IV</span></a></li>
-    <li><a href="#else" data-chapter="else">Everything else<span>V</span></a></li>
+    <li><a href="#else" data-chapter="else">Open source<span>V</span></a></li>
     <li><a href="#elsewhere" data-chapter="elsewhere">Elsewhere<span>VI</span></a></li>
   </ol>
 </nav>
@@ -129,7 +129,7 @@
   </div>
 </article>
 
-      <div class="pair-text">
+      <div class="pair-text pair-text-3">
         <div class="feature feature-text">
             <h3 class="project-title"><cite>THP</cite>, the Task Handoff Protocol</h3>
             <p class="feature-p">Route one task spec to whichever AI backend fits it best on cost, latency and past success: Claude, Gemini, anything OpenAI-compatible, or a local Ollama model.</p>
@@ -142,6 +142,13 @@
             <p class="feature-p">A Claude Code mod that makes terminal replies read like a well-set document instead of a wall of text.</p>
             <p class="feature-stack">TypeScript</p>
             <p class="feature-links"><a class="pill" href="https://github.com/Kiddo4993/doc-mode">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+          </div>
+
+        <div class="feature feature-text">
+            <h3 class="project-title"><cite>Discord bot</cite></h3>
+            <p class="feature-p">A Discord bot on the Claude API, prompted so hard it acts like an actual unhinged person instead of a polite assistant.</p>
+            <p class="feature-stack">Python</p>
+            <p class="feature-links"><a class="pill" href="https://github.com/Kiddo4993/Discord-Bot-Imbued-With-AI-Claude-API-">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
           </div>
       </div>
 
@@ -229,7 +236,7 @@
   <section class="chapter" id="learning" data-chapter="learning" aria-labelledby="learning-word">
     <header class="opener scene" data-art="charcoal" data-focus="0.59,0.36" data-zoom="1.35" style="--art:url(art/door-to-friendship.webp)">
       <h2 class="word" id="learning-word">Learning</h2>
-      <p class="line"><span class="swash">S</span>ites for learning things by poking at them: physics, French and drawing.</p>
+      <p class="line"><span class="swash">S</span>ites for learning things: physics, French, drawing, and two summer programs.</p>
       <p class="credit"><cite>A Door to Friendship</cite>, charcoal and white. Bronze, Canada International Children's Art Festival, 2026.</p>
     </header>
 
@@ -279,6 +286,22 @@
             <p class="project-links"><a class="pill" href="https://lineage-ruddy.vercel.app">Open <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a> <a class="pill" href="https://github.com/Kiddo4993/Lineage">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
           </article>
         
+      </div>
+
+      <div class="pair-text">
+        <div class="feature feature-text">
+            <h3 class="project-title"><cite>VentureLift</cite></h3>
+            <p class="feature-p">The site for VentureLift, a week-long business program for students hosted at St. George's School.</p>
+            <p class="feature-stack">Website</p>
+            <p class="feature-links"><a class="pill" href="https://www.venturelift.org/">Open <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+          </div>
+
+        <div class="feature feature-text">
+            <h3 class="project-title"><cite>FutureMe</cite> at VentureLift</h3>
+            <p class="feature-p">The site for FutureMe, a three-day personal finance program for students entering Grades 9 and 10, hosted by St. George's School in Vancouver.</p>
+            <p class="feature-stack">HTML</p>
+            <p class="feature-links"><a class="pill" href="https://futureme.venturelift.org/">Open <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a> <a class="pill" href="https://github.com/Kiddo4993/FutureMe-Venturelift">Source <svg viewBox="0 0 12 12" aria-hidden="true"><path d="M3 9 9 3M4 3h5v5"/></svg></a></p>
+          </div>
       </div>
     </div>
   </section>
@@ -337,22 +360,44 @@
   <section class="chapter chapter-ink" id="else" data-chapter="else" aria-labelledby="else-word">
     <div class="ink scene" data-art="ink" data-focus="0.54,0.54" data-zoom="1.3">
       <div class="ledger" data-piece="ledger">
-        <h2 class="ledger-word" id="else-word">Everything else</h2>
-        <p class="ledger-line"><span class="swash">S</span>maller things, and two that aren't out yet.</p>
+        <h2 class="ledger-word" id="else-word">Open source</h2>
+        <p class="ledger-line"><span class="swash">A</span>lmost everything here is public on GitHub. Smaller things first, then every repo.</p>
 
         <ul class="minor" id="smaller-things" data-wp="60,102" aria-label="Smaller things">
-          <li><a href="https://github.com/Kiddo4993/Discord-Bot-Imbued-With-AI-Claude-API-">Discord bot</a> on the Claude API, prompted so hard it acts like an actual unhinged person instead of a polite assistant.</li>
           <li><a href="https://github.com/Kiddo4993/Clash-Royale-Website-with-API-KEYS">Clash Royale tracker</a> that pulls card stats from the official API and saves decks. Current deck: Miner Poison. Yes, I'm that guy.</li>
-          <li><a href="https://github.com/Kiddo4993/FutureMe-Venturelift">FutureMe VentureLift</a>, a hackathon project that matches students with mentors and simulates running a startup.</li>
-          <li><a href="https://vocabapp-seven.vercel.app">Vocab Lab</a>, an offline vocabulary trainer with its own review scheduler and no backend.</li>
+          <li><a href="https://github.com/Kiddo4993/vocabapp">Vocab Lab</a>, an offline vocabulary trainer with its own review scheduler and no backend.</li>
           <li><a href="https://github.com/Kiddo4993/Gym-App-IOS">Gym tracker</a> in SwiftUI with a push, pull and legs split, progression charts and a home-screen widget.</li>
-        </ul>
-        <ul class="minor-more" aria-label="One more">
-          <li><a href="https://pokemon-assignment-three.vercel.app">PokéBattle Arena</a>, a Pokémon battle game for web dev class. It plays in the browser.</li>
+          <li><a href="https://github.com/Kiddo4993/Pokemon-Game">PokéBattle Arena</a>, a Pokémon battle game for web dev class. It plays in the browser.</li>
         </ul>
 
+        <div class="repos">
+          <h3 class="unreleased-head">Every repo, in one place</h3>
+          <ul class="repo-list" aria-label="Source code on GitHub">
+          <li><a href="https://github.com/Kiddo4993/fixel">Fixel</a> <span>Python</span></li>
+          <li><a href="https://github.com/Kiddo4993/train-ai-from-scratch">Train AI from scratch</a> <span>Python</span></li>
+          <li><a href="https://github.com/Kiddo4993/Plugin">THP</a> <span>TypeScript</span></li>
+          <li><a href="https://github.com/Kiddo4993/doc-mode">doc-mode</a> <span>TypeScript</span></li>
+          <li><a href="https://github.com/Kiddo4993/Discord-Bot-Imbued-With-AI-Claude-API-">Discord bot</a> <span>Python</span></li>
+          <li><a href="https://github.com/Kiddo4993/Spark-Vex-App">SparkVEX</a> <span>TypeScript</span></li>
+          <li><a href="https://github.com/Kiddo4993/Wipeout-Core">Wipeout-Core</a> <span>C++</span></li>
+          <li><a href="https://github.com/Kiddo4993/Star-Trek-Lab">Star Trek Lab</a> <span>TypeScript</span></li>
+          <li><a href="https://github.com/Kiddo4993/FrenchApp">Maîtrise</a> <span>TypeScript</span></li>
+          <li><a href="https://github.com/Kiddo4993/Lineage">Lineage</a> <span>TypeScript</span></li>
+          <li><a href="https://github.com/Kiddo4993/FutureMe-Venturelift">FutureMe</a> <span>HTML</span></li>
+          <li><a href="https://github.com/Kiddo4993/LeoClub">Leo Club</a> <span>HTML</span></li>
+          <li><a href="https://github.com/Kiddo4993/Sanctum">Sanctum</a> <span>JavaScript</span></li>
+          <li><a href="https://github.com/Kiddo4993/vocabapp">Vocab Lab</a> <span>TypeScript</span></li>
+          <li><a href="https://github.com/Kiddo4993/Gym-App-IOS">Gym tracker</a> <span>Swift</span></li>
+          <li><a href="https://github.com/Kiddo4993/Clash-Royale-Website-with-API-KEYS">Clash Royale tracker</a> <span>HTML</span></li>
+          <li><a href="https://github.com/Kiddo4993/Pokemon-Game">PokéBattle Arena</a> <span>JavaScript</span></li>
+          <li><a href="https://github.com/Kiddo4993/PortfolioV2">This site</a> <span>JavaScript</span></li>
+          <li><a href="https://github.com/Kiddo4993/Art-portfolio">Art site</a> <span>HTML</span></li>
+          <li><a href="https://github.com/Kiddo4993/Media-Portfolio">Film site</a> <span>JavaScript</span></li>
+          </ul>
+        </div>
+
         <div class="unreleased">
-          <h3 class="unreleased-head">Not out yet, so no links</h3>
+          <h3 class="unreleased-head">Not out yet, so not public yet</h3>
           <article class="project">
             <h3 class="project-title"><cite>Deep Underground</cite></h3>
             <p>A survival horror roguelike for 1 to 4 players. You start at depth 6 and climb to the surface, crafting C4 while demons hunt you by sound.</p>
@@ -373,9 +418,15 @@
   <section class="chapter elsewhere" id="elsewhere" data-chapter="elsewhere" aria-labelledby="elsewhere-word">
     <div class="paper paper-last">
       <h2 class="word word-ink" id="elsewhere-word">Elsewhere</h2>
-      <p class="line line-ink"><span class="swash">I</span> also paint and make films. They have their own sites.</p>
+      <p class="line line-ink"><span class="swash">T</span>he code lives on GitHub. I also paint and make films, and they have their own sites.</p>
 
-      <div class="doors">
+      <div class="doors doors-3">
+        <a class="door door-code" href="https://github.com/Kiddo4993">
+          <span class="door-media code-cover" aria-hidden="true"><span>Kiddo4993/fixel</span><span>Kiddo4993/train-ai-from-scratch</span><span>Kiddo4993/Plugin</span><span>Kiddo4993/doc-mode</span><span>Kiddo4993/Spark-Vex-App</span><span>Kiddo4993/Wipeout-Core</span><span>Kiddo4993/Star-Trek-Lab</span><span>Kiddo4993/FrenchApp</span><span>Kiddo4993/Lineage</span><span>Kiddo4993/Sanctum</span><span>Kiddo4993/vocabapp</span><span>Kiddo4993/Gym-App-IOS</span><span>Kiddo4993/LeoClub</span><span>Kiddo4993/PortfolioV2</span></span>
+          <img class="door-mark" src="favicon.svg" alt="" width="40" height="40">
+          <span class="door-name">Code</span>
+          <span class="door-url">github.com/Kiddo4993</span>
+        </a>
         <a class="door" href="https://art-portfolio.dylanduan2010.dev">
           <img class="door-media" src="art/door-to-friendship-colour.webp" alt="" width="1611" height="1283" loading="lazy">
           <img class="door-mark" src="marks/art.svg" alt="" width="40" height="40">
@@ -401,7 +452,7 @@
           <p class="close-curl"><code id="termCmd">curl -sL portfolio-v2-psi-seven.vercel.app</code> <button class="pill" type="button" data-copy="termCmd">Copy</button></p>
         </div>
       </div>
-      <p class="colophon">Dylan Duan, Coding Version. Paintings and code by Dylan Duan. Type: Host Grotesk, Alegreya and Pinyon Script. The tab icon is three stars from <cite>Recurrence</cite>: plotted here, painted on the art site, and filmed on the film site.</p>
+      <p class="colophon">Dylan Duan, Coding Version. Paintings and code by Dylan Duan. Type: Host Grotesk, Alegreya and Pinyon Script. The tab icon is a D with three stars from <cite>Recurrence</cite> on it: plotted here, painted on the art site, and filmed on the film site.</p>
     </div>
   </section>
 

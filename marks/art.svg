@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- Dylan Duan, art. painted: the same three stars as dabs of paint, in the art site's gold and coral. The three portfolios share these stars in the same places. -->
+  <!-- Dylan Duan, art. A D with three stars from Recurrence on it; painted: a gold D with coral dabs. Same D and same stars on all three portfolios. -->
   <rect width="128" height="128" rx="28" fill="#ece8df"/>
-  <circle cx="32" cy="88" r="17.0" fill="#d9952f"/><circle cx="64" cy="40" r="21.2" fill="#e25a45"/><circle cx="96" cy="80" r="15.3" fill="#d9952f"/>
+  <path d="M34 24H62C88 24 104 41 104 64S88 104 62 104H34Z M54 44H62C76 44 84 52 84 64S76 84 62 84H54Z" fill="#d9952f" fill-rule="evenodd"/><circle cx="34" cy="24" r="14" fill="#e25a45"/><circle cx="104" cy="64" r="14" fill="#e25a45"/><circle cx="34" cy="104" r="14" fill="#e25a45"/>
 </svg>

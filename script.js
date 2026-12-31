@@ -263,7 +263,7 @@ const pieces = $$("[data-piece]").map((el) => {
   const typed = el.querySelector("[data-type]");
   return { el, kind: el.dataset.piece, typed, text: typed?.textContent || "", page: el.querySelector(".browser-page"), view: el.querySelector(".browser-view"), p: -1, travel: 0 };
 });
-for (const pc of pieces) if (pc.kind === "ledger") pc.rows = [...pc.el.querySelectorAll(".minor li, .minor-more li")];
+for (const pc of pieces) if (pc.kind === "ledger") pc.rows = [...pc.el.querySelectorAll(".minor li, .minor-more li, .repo-list li")];
 function measurePieces() {
   for (const pc of pieces) if (pc.page) {
     // how far the captured page scrolls inside its window (data-stop keeps a footer out of the held frame);

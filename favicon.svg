@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- Dylan Duan, coding. plotted: three stars from Recurrence as a graph, nodes and edges, white on night. The three portfolios share these stars in the same places. -->
+  <!-- Dylan Duan, coding. A D with three stars from Recurrence on it; plotted: the D as a line, the stars as nodes. Same D and same stars on all three portfolios. -->
   <rect width="128" height="128" rx="28" fill="#0d0e11"/>
-  <path d="M32 88L64 40L96 80" fill="none" stroke="#e6e5da" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="88" r="13.0" fill="#0d0e11" stroke="#e6e5da" stroke-width="8"/><circle cx="64" cy="40" r="16.2" fill="#0d0e11" stroke="#e6e5da" stroke-width="8"/><circle cx="96" cy="80" r="11.7" fill="#0d0e11" stroke="#e6e5da" stroke-width="8"/>
+  <path d="M34 24H62C88 24 104 41 104 64S88 104 62 104H34Z" fill="none" stroke="#e6e5da" stroke-width="11" stroke-linejoin="round"/><circle cx="34" cy="24" r="12" fill="#0d0e11" stroke="#e6e5da" stroke-width="8"/><circle cx="104" cy="64" r="12" fill="#0d0e11" stroke="#e6e5da" stroke-width="8"/><circle cx="34" cy="104" r="12" fill="#0d0e11" stroke="#e6e5da" stroke-width="8"/>
 </svg>

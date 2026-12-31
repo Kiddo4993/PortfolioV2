@@ -2,6 +2,17 @@
 
 All notable changes to this project will be documented here.
 
+## [2026-12-31] - Open source chapter, the D comes back
+### Changed
+- Chapter V is now Open source instead of Everything else:
+  - the smaller public projects come first;
+  - then an index of every repo on the site, each with its language;
+  - the two unreleased games stay at the end.
+- The Discord bot moved into AI tools, beside THP and doc-mode.
+- VentureLift and FutureMe moved into Learning, with links to venturelift.org and futureme.venturelift.org. FutureMe is now described from its own site, a three-day personal finance program; the old "hackathon" description was wrong.
+- Elsewhere has a third door, Code, linking to GitHub.
+- The tab icon is a D again, with the three stars from *Recurrence* at its corners: plotted here, painted gold and coral on the art site, streaking on the film site.
+
 ## [2026-12-30] - Icons that tell one story, and a filmstrip door
 ### Changed
 - New tab icons on all three sites, showing the same three stars from *Recurrence* in the same places:

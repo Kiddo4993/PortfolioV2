@@ -89,7 +89,7 @@ Set-pieces unpin and show their finished state, with the browser captures restin
 
 ## Rasters and provenance
 
-Paintings in `art/` are WebP q90 from the photos in `~/Desktop/Art Folder/Art` (no upscaling); the stage samples them with Catmull-Rom. `og.jpg` is laid out in HTML over *Recurrence* and rendered in Chrome. The tab icon is three stars from *Recurrence* at the same positions on all three sites: plotted (nodes and edges) here, painted on the art site, filmed (trails) on the film site. Sources are `favicon.svg` and `marks/`.
+Paintings in `art/` are WebP q90 from the photos in `~/Desktop/Art Folder/Art` (no upscaling); the stage samples them with Catmull-Rom. `og.jpg` is laid out in HTML over *Recurrence* and rendered in Chrome. The tab icon is a D with three stars from *Recurrence* at the top of the stem, the far edge of the bowl and the foot, the same on all three sites: plotted (an outlined D with ringed nodes) here, painted (a gold D with coral dabs) on the art site, filmed (a beige D whose stars streak) on the film site. Sources are `favicon.svg` and `marks/`.
 
 
 - `art/`: Dylan's paintings, from art-portfolio.dylanduan2010.dev; `life-after-effects-ink.webp` is an

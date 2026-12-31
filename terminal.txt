@@ -101,17 +101,15 @@
 
             [38;5;175m┌─ [38;5;242mt+25.81s  J  x 60.4 y101.8  +3.1 in [38;5;175m─────────────────────────[0m
             [38;5;175m│[0m [1m[38;5;175mSmaller things[0m
-            [38;5;175m│[0m ▪ [38;5;175m]8;;https://github.com/Kiddo4993/Discord-Bot-Imbued-With-AI-Claude-API-\Discord bot]8;;\[0m on the Claude API, prompted so hard it acts like
-            [38;5;175m│[0m   an actual unhinged person instead of a polite assistant.
             [38;5;175m│[0m ▪ [38;5;175m]8;;https://github.com/Kiddo4993/Clash-Royale-Website-with-API-KEYS\Clash Royale tracker]8;;\[0m that pulls card stats from the official
             [38;5;175m│[0m   API and saves decks. Current deck: Miner Poison. Yes, I'm
             [38;5;175m│[0m   that guy.
-            [38;5;175m│[0m ▪ [38;5;175m]8;;https://github.com/Kiddo4993/FutureMe-Venturelift\FutureMe VentureLift]8;;\[0m, a hackathon project that matches
-            [38;5;175m│[0m   students with mentors and simulates running a startup.
-            [38;5;175m│[0m ▪ [38;5;175m]8;;https://vocabapp-seven.vercel.app\Vocab Lab]8;;\[0m, an offline vocabulary trainer with its own review
+            [38;5;175m│[0m ▪ [38;5;175m]8;;https://github.com/Kiddo4993/vocabapp\Vocab Lab]8;;\[0m, an offline vocabulary trainer with its own review
             [38;5;175m│[0m   scheduler and no backend.
             [38;5;175m│[0m ▪ [38;5;175m]8;;https://github.com/Kiddo4993/Gym-App-IOS\Gym tracker]8;;\[0m in SwiftUI with a push, pull and legs split,
             [38;5;175m│[0m   progression charts and a home-screen widget.
+            [38;5;175m│[0m ▪ [38;5;175m]8;;https://github.com/Kiddo4993/Pokemon-Game\PokéBattle Arena]8;;\[0m, a Pokémon battle game for web dev class.
+            [38;5;175m│[0m   It plays in the browser.
             [38;5;175m└[0m
 
 [38;5;203m[1m V E R D I C T[0m
