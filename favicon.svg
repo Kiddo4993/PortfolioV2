@@ -1,9 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- A D drawn the way Recurrence is drawn: white lines joining stars on black paper.
-       The big star is the site's pen blue. Corners sit on the 16px grid (8-unit steps). -->
-  <rect width="128" height="128" rx="26" fill="#16171a"/>
-  <path d="M40 32 H64 L92 56 V72 L64 96 H40 Z" fill="none" stroke="#ecebe6" stroke-width="10" stroke-linejoin="round"/>
-  <circle cx="40" cy="32" r="11" fill="#ecebe6"/>
-  <circle cx="40" cy="96" r="9" fill="#ecebe6"/>
-  <circle cx="92" cy="64" r="15" fill="#a8bbef"/>
+  <!-- Dylan Duan, coding: one D shared by the three portfolios; caret: the D's counter is a terminal cursor. Edges on 8-unit steps (1px at 16). -->
+  <rect width="128" height="128" rx="28" fill="#0d0e11"/>
+  <path fill="#e6e5da" fill-rule="evenodd" d="M24 24H64C88 24 104 40 104 64S88 104 64 104H24ZM48 40H64V88H48Z"/>
 </svg>

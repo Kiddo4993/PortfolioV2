@@ -80,9 +80,18 @@ const scenes = $$(".scene").map((el) => {
 });
 
 let vw = innerWidth, vh = innerHeight;
+// the painting draws at the screen's real density (2x on retina), and steps down to 1.5x only if
+// this device can't hold the frame rate while it is being painted
+let dprCap = 2, slow = 0, lastT = 0;
+function watchFrame(t, painted) {
+  const dt = t - lastT; lastT = t;
+  if (!painted || dt > 100 || dprCap <= 1.5) return;
+  slow = dt > 24 ? slow + 1 : Math.max(0, slow - 1);
+  if (slow > 45) { dprCap = 1.5; measure(); }
+}
 function measure() {
   vw = innerWidth; vh = innerHeight;
-  const dpr = Math.min(devicePixelRatio || 1, vw < 760 ? 2 : 1.5);
+  const dpr = Math.min(devicePixelRatio || 1, dprCap);
   const w = Math.round(vw * dpr), h = Math.round(vh * dpr);
   if (gl) gl.resize(w, h); else { stageEl.width = w; stageEl.height = h; }
   const y = scrollY;
@@ -246,6 +255,59 @@ function drift() {
   }
 }
 
+// ---------- set-pieces: each project's picture plays from the scroll ----------
+// A pinned piece is taller than the screen and its stage sticks; progress runs 0 to 1 while it is
+// pinned. Unpinned (phones) and the ledger run from entering the screen to settling in it.
+// Everything visual is in CSS as a function of --p, so this only measures and writes one number.
+const pieces = $$("[data-piece]").map((el) => {
+  const typed = el.querySelector("[data-type]");
+  return { el, kind: el.dataset.piece, typed, text: typed?.textContent || "", page: el.querySelector(".browser-page"), view: el.querySelector(".browser-view"), p: -1, travel: 0 };
+});
+for (const pc of pieces) if (pc.kind === "ledger") pc.rows = [...pc.el.querySelectorAll(".minor li, .minor-more li")];
+function measurePieces() {
+  for (const pc of pieces) if (pc.page) {
+    // how far the captured page scrolls inside its window (data-stop keeps a footer out of the held frame);
+    // none under reduced motion, so it rests on the top
+    const full = Math.max(0, pc.page.offsetHeight - pc.view.clientHeight);
+    pc.travel = reduce ? 0 : full * (+pc.page.dataset.stop || 1);
+    pc.el.style.setProperty("--travel", pc.travel + "px");
+    pc.el.style.setProperty("--ph", pc.page.offsetHeight + "px");
+    // each tap ring fires when its control has scrolled to about 40% down the window
+    for (const r of pc.el.querySelectorAll(".ripple")) {
+      const y = (parseFloat(r.style.getPropertyValue("--y")) / 100) * pc.page.offsetHeight;
+      const q = pc.travel ? Math.min(0.92, Math.max(0.04, (y - pc.view.clientHeight * 0.4) / pc.travel)) : 0;
+      r.style.setProperty("--t", (q * 0.85).toFixed(3));
+    }
+  }
+}
+function pieceProgress(pc) {
+  const r = pc.el.getBoundingClientRect();
+  const span = r.height - vh;
+  if (pc.kind !== "ledger" && span > 40) return clamp01(-r.top / span);
+  return clamp01((vh * 0.92 - r.top) / Math.max(vh * 0.7, r.height * 0.75));
+}
+function setPieces() {
+  for (const pc of pieces) {
+    const r = pc.el.getBoundingClientRect();
+    if (r.bottom < -vh * 0.5 || r.top > vh * 1.5) continue;
+    const p = reduce ? 1 : pieceProgress(pc);
+    if (Math.abs(p - pc.p) < 0.0005 && !pc.rows) continue;
+    pc.p = p;
+    pc.el.style.setProperty("--p", p.toFixed(4));
+    if (pc.rows) for (const li of pc.rows) {
+      // each row writes in as it rises from 92% to 70% of the screen, so it is always seen writing
+      const top = li.getBoundingClientRect().top;
+      li.style.setProperty("--k", reduce ? 1 : clamp01((vh * 0.92 - top) / (vh * 0.22)).toFixed(3));
+    }
+    if (pc.typed) {
+      // the command types itself over the first half of the pin, then waits for the visitor to read it
+      const n = Math.round(pc.text.length * clamp01((p - 0.12) / 0.42));
+      if (pc.typed.textContent.length !== n) pc.typed.textContent = pc.text.slice(0, n);
+    }
+  }
+}
+for (const pc of pieces) pc.page?.addEventListener("load", () => { measurePieces(); dirty = true; });
+
 // ---------- the robot ----------
 const drive = $(".drive");
 let robot = null, robotLoading = false;
@@ -270,20 +332,24 @@ let dirty = true, lastY = -1;
 function frame(t) {
   lenis?.raf(t);
   const y = scrollY;
-  if (y !== lastY || dirty || live) {
+  const painted = y !== lastY || dirty || live;
+  watchFrame(t, painted);
+  if (painted) {
     lastY = y; dirty = false;
     render(t);
     chrome();
     drift();
+    setPieces();
     if (robot) { const r = drive.getBoundingClientRect(); if (r.bottom > 0 && r.top < vh) robot.update(driveProgress()); }
   }
   requestAnimationFrame(frame);
 }
 
-addEventListener("resize", () => { measure(); if (robot) robot.update(driveProgress()); });
-addEventListener("load", measure);
+addEventListener("resize", () => { measure(); measurePieces(); dirty = true; if (robot) robot.update(driveProgress()); });
+addEventListener("load", () => { measure(); measurePieces(); dirty = true; });
 document.fonts?.ready.then(measure);
 measure();
+measurePieces();
 requestAnimationFrame(frame);
 
 // ---------- doors: the film door plays its loop on hover, or when it is on screen on touch ----------

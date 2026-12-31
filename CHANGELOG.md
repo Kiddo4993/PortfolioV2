@@ -2,6 +2,35 @@
 
 All notable changes to this project will be documented here.
 
+## [2026-12-30] - Sharper art, icons and covers
+### Changed
+- The paintings are sharper:
+  - The stage samples them bicubically (Catmull-Rom) instead of bilinearly.
+  - It draws at the screen's real density (2x on retina, stepping down to 1.5x only if a device can't keep up).
+  - The push-in zooms are gentler (at most 1.45x).
+- The paintings are re-encoded from the originals at quality 90, about half as far from the source as before.
+- The cover clip is re-cut at its full 1280 px width with light denoising.
+- Set-pieces finish their motion at 85% of the pin and hold. The Train AI cards hold too.
+
+### Added
+- One favicon family across the three portfolios: the same D, whose counter is a caret here, a dot of coral paint on the art site and a play mark on the film site.
+- A 1200x630 link-preview cover (`og.jpg`) over *Recurrence*, with Open Graph and canonical tags.
+
+## [2026-12-29] - Scroll set-pieces
+### Added
+- Each lead project now pins while its picture plays from the scroll:
+  - Fixel's screenshot with painting details and two facts orbiting it at three depths;
+  - Train AI's screenshot behind a prompt that types the clone command, with pale cards drifting past;
+  - SparkVEX and Star Trek Lab scrolling their real pages inside a browser window, with tap rings;
+  - SaintThunderBird and Leo Club rising in as a pair with caption bubbles.
+- The ledger writes itself in row by row.
+- Full-length captures of the two live sites: `shots/sparkvex-full.webp`, `shots/star-trek-lab-full.webp`.
+
+### Changed
+- THP, doc-mode, Wipeout-Core and Sanctum sit in two-column text rows under the pieces.
+- Maîtrise and Lineage sit side by side.
+- The terminal version is unchanged.
+
 ## [2026-12-27] - Dylan Duan, Coding Version
 ### Changed
 - The card pack is gone. The page is now an edition in six chapters, each opening on one of my paintings drawn on a fixed canvas that zooms toward its focal point as you scroll. The giant chapter word and a serif line scroll over it, then torn paper slides up with the projects.

@@ -155,6 +155,79 @@ html.intro-go .top, html.intro-go .rail, html.intro-go .cover .credit { animatio
 .cloud li { filter: blur(max(0px, calc((1.45 - var(--s)) * 2.2px))); opacity: min(1, calc(0.38 + var(--s) * 0.3)); }
 .cloud li:nth-child(3n) { color: var(--ink); }
 
+/* ---------- scroll set-pieces ----------
+   Each project pins while its picture plays from the scroll. script.js writes the piece's progress
+   to --p (0 to 1); everything below is a function of it, so scrolling back plays it backwards.
+   --p defaults to 1, the finished state, which is what you see without JavaScript. */
+.piece.feature, .piece { --p: 1; --q: min(1, calc(var(--p) / 0.85)); max-width: none; position: relative; height: 230vh; margin: clamp(24px, 4vw, 60px) 0; }
+.piece-stage { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.5fr); gap: clamp(28px, 4.5vw, 80px); align-items: center; max-width: 1240px; }
+.piece-copy { max-width: 40ch; }
+.piece-visual, .pair-visual { position: relative; margin: 0; }
+.frame { display: block; position: relative; overflow: hidden; border-radius: 10px; background: var(--night); box-shadow: 0 32px 60px -26px rgb(20 19 12 / 0.5), 0 2px 8px rgb(20 19 12 / 0.12); }
+.frame-img { display: block; width: 100%; height: auto; }
+
+/* Fixel: details of the painting and two facts about the app orbit the screenshot at different depths */
+.orbit, .ghosts { aspect-ratio: 4 / 3; display: grid; place-items: center; }
+.orbit .frame { width: 64%; z-index: 1; transform: translateY(calc((1 - var(--q)) * 56px)) scale(calc(0.94 + var(--q) * 0.06)); }
+.orbit-layer { position: absolute; inset: 0; container-type: size; pointer-events: none; }
+.orbit-front { z-index: 2; }
+.bit { --ang: calc(var(--a) + var(--q) * var(--sp)); position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%) translate(calc(cos(var(--ang)) * var(--rx)), calc(sin(var(--ang)) * var(--ry))) scale(calc(0.55 + var(--z) * 0.5)); filter: blur(calc((1 - var(--z)) * 2.4px)); opacity: calc(0.5 + var(--z) * 0.5); will-change: transform; }
+.bit-art { width: var(--w); height: var(--h); border-radius: 6px; background: var(--crop) var(--at) / 560% auto no-repeat var(--ink); box-shadow: 0 20px 34px -14px rgb(20 19 12 / 0.5); }
+.bit-chip { z-index: 1; padding: 10px 15px; border-radius: 999px; background: var(--paper-hi); color: var(--ink); font: 600 14px/1 var(--sans); white-space: nowrap; box-shadow: 0 16px 30px -14px rgb(20 19 12 / 0.45), 0 1px 3px rgb(20 19 12 / 0.12); }
+
+/* Train AI: pale cards drift past at their own depths; in front, a prompt types the clone command */
+.ghosts .frame { width: 62%; z-index: 1; transform: translateY(calc((0.5 - var(--q)) * 40px)); }
+.ghost-layer { position: absolute; inset: 0; pointer-events: none; }
+.ghost { position: absolute; left: var(--x); top: var(--y); display: grid; gap: 3px; min-width: 168px; padding: 13px 16px 14px; border-radius: 10px; background: rgb(246 245 238 / 0.9); color: var(--ink-2); font: 400 12.5px/1.3 var(--sans); box-shadow: 0 22px 40px -24px rgb(20 19 12 / 0.4), 0 1px 2px rgb(20 19 12 / 0.08);
+  filter: blur(calc((1 - var(--z)) * 3px)); opacity: calc(0.45 + var(--z) * 0.5);
+  transform: translateY(calc((0.5 - var(--q)) * (120px + var(--z) * 300px))) scale(calc(0.8 + var(--z) * 0.2)); will-change: transform; }
+.ghost b { color: var(--ink); font-weight: 650; font-size: 13.5px; }
+.ghost i { font: italic 400 16px/1.2 var(--serif); color: var(--ink); }
+.prompt { position: absolute; z-index: 2; left: 50%; bottom: 6%; width: min(84%, 540px); padding: 14px 16px; border-radius: 12px; background: var(--paper-hi); color: var(--ink); font: 500 13.5px/1.5 ui-monospace, "SF Mono", Menlo, monospace; box-shadow: 0 26px 46px -18px rgb(20 19 12 / 0.5), 0 1px 3px rgb(20 19 12 / 0.12); transform: translate(-50%, calc((1 - min(1, var(--p) * 3)) * 40px)); overflow-wrap: anywhere; }
+.prompt-mark { color: var(--ink-2); }
+.caret { display: inline-block; width: 0.55em; height: 1.15em; margin-left: 2px; vertical-align: -0.22em; background: var(--ink); }
+
+/* SparkVEX, Star Trek Lab: the real site scrolls inside its window, with a ring where a visitor taps */
+.browser { overflow: hidden; border-radius: 10px; background: var(--paper-hi); box-shadow: 0 32px 60px -26px rgb(20 19 12 / 0.5), 0 2px 8px rgb(20 19 12 / 0.12); }
+.browser-bar { display: flex; justify-content: center; height: 38px; align-items: center; background: #ecebe2; border-bottom: 1px solid rgb(35 34 26 / 0.1); }
+.browser-url { padding: 5px 16px; border-radius: 999px; background: var(--paper-hi); color: var(--ink-2); font: 500 12px/1 var(--sans); }
+.browser-dark .browser-bar { background: #16171c; border-color: rgb(255 255 255 / 0.08); }
+.browser-dark .browser-url { background: #24252c; color: rgb(255 255 255 / 0.72); }
+.browser-view { display: block; position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: var(--night); }
+.browser-page { display: block; width: 100%; height: auto; transform: translateY(calc(var(--q) * var(--travel, 0px) * -1)); will-change: transform; }
+.browser { position: relative; }
+.browser-bar { position: relative; z-index: 2; }
+.ripples { position: absolute; left: 0; right: 0; top: 38px; height: var(--ph, 100%); pointer-events: none; transform: translateY(calc(var(--q) * var(--travel, 0px) * -1)); }
+.ripple { --k: clamp(0, calc((var(--p) - var(--t, 2)) * 5), 1); --on: clamp(0, calc((var(--p) - var(--t, 2)) * 400), 1); position: absolute; left: var(--x); top: var(--y); width: 70px; height: 70px; margin: -35px 0 0 -35px; border-radius: 50%; border: 1.5px solid rgb(35 34 26 / 0.6); opacity: calc(var(--on) * (1 - var(--k))); transform: scale(calc(0.25 + var(--k) * 1.35)); }
+.ripple::after { content: ""; position: absolute; inset: 41%; border-radius: 50%; background: rgb(35 34 26 / 0.7); }
+.browser-dark .ripple { border-color: rgb(255 255 255 / 0.75); }
+.browser-dark .ripple::after { background: rgb(255 255 255 / 0.85); }
+
+/* For people: the two sites rise in as a pair; a caption grows out of each */
+.piece-pair .piece-stage { grid-template-columns: repeat(2, minmax(0, 1fr)); align-items: center; }
+.pair-item.feature { max-width: none; will-change: transform; }
+.pair-item > :not(figure) { max-width: 44ch; }
+.pair-item:first-child { transform: translateY(calc((1 - min(1, var(--p) * 1.9)) * 24vh)); }
+.pair-item:last-child { transform: translateY(calc((1 - clamp(0, (var(--p) - 0.1) * 1.9, 1)) * 34vh)); }
+.pair-visual { margin-bottom: 22px; }
+.pair-visual .frame { aspect-ratio: 16 / 10; }
+.pair-visual .frame-img { height: 100%; object-fit: cover; object-position: top; }
+.bubble { --k: clamp(0, calc((var(--p) - var(--bt)) * 6), 1); position: absolute; z-index: 1; bottom: calc(100% - 22px); max-width: 72%; padding: 10px 15px; border-radius: 14px; background: var(--paper-hi); color: var(--ink); font: 400 18px/1.25 var(--serif); font-style: italic; box-shadow: 0 18px 32px -14px rgb(20 19 12 / 0.45), 0 1px 3px rgb(20 19 12 / 0.12); opacity: min(1, calc(var(--k) * 2.5)); transform: scale(calc(0.7 + var(--k) * 0.3)); }
+.bubble::after { content: ""; position: absolute; bottom: -6px; width: 14px; height: 14px; background: inherit; transform: rotate(45deg); border-radius: 2px; }
+.bubble-left { --bt: 0.5; left: -14px; transform-origin: 18% 120%; }
+.bubble-left::after { left: 24px; }
+.bubble-right { --bt: 0.62; right: -14px; transform-origin: 82% 120%; }
+.bubble-right::after { right: 24px; }
+
+.pair-text { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); max-width: 1180px; margin-top: clamp(24px, 4vw, 60px); }
+.spread-even { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: clamp(24px, 4vw, 60px); }
+.paper { overflow-x: clip; }
+
+/* Everything else: the ledger writes itself in, row by row, in reading order */
+.ledger { --p: 1; }
+.ledger .minor li, .ledger .minor-more li { --k: 1; position: relative; border-top: 0; opacity: calc(0.18 + var(--k) * 0.82); }
+.ledger .minor li::before, .ledger .minor-more li::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; background: rgb(35 34 26 / 0.22); transform: scaleX(var(--k)); transform-origin: left; }
+
 /* ---------- robots: the drive ---------- */
 .drive { position: relative; height: 380vh; }
 .drive-sticky { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; }
@@ -227,6 +300,15 @@ html.intro-go .top, html.intro-go .rail, html.intro-go .cover .credit { animatio
   .paper { padding: 96px 20px 120px; }
   .spread, .doors, .close { grid-template-columns: 1fr; }
   .drive { height: 300vh; }
+  .piece.feature, .piece { height: auto; margin: 40px 0 64px; }
+  .piece-stage { position: relative; height: auto; grid-template-columns: 1fr; gap: 28px; }
+  .piece-visual { order: -1; }
+  .orbit .frame, .ghosts .frame { width: 70%; }
+  .bit { scale: 0.62; }
+  .piece-pair .piece-stage, .pair-text, .spread-even { grid-template-columns: 1fr; gap: 48px; }
+  .bubble { font-size: 16px; }
+  .ghost { transform: translateY(calc((0.5 - var(--p)) * 50px)) scale(calc(0.7 + var(--z) * 0.2)); }
+  .prompt { min-height: calc(13.5px * 1.5 * 2 + 28px); }
   .drive-copy { top: 12vh; left: 20px; }
   .ink { padding: 30vh 20px 40vh; }
   .top { padding-bottom: 10px; }
@@ -245,6 +327,9 @@ html:not(.js) .ink { background: url(art/life-after-effects-ink.webp) center / c
 html:not(.js) .drive { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
+  .piece.feature, .piece { height: auto; }
+  .piece-stage { position: relative; height: auto; min-height: 0; padding: 40px 0; }
+  .ghost { transform: scale(calc(0.8 + var(--z) * 0.2)); }
   *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-delay: 0s !important; }
   .opener-turn { min-height: 160vh; }
   .drive { height: 200vh; }

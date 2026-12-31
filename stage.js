@@ -35,6 +35,21 @@ vec2 cover(vec2 uv, vec2 img, vec3 cam) {
   return c + (uv - 0.5) * vis;
 }
 float lum(vec3 c) { return dot(c, vec3(0.299, 0.587, 0.114)); }
+// Catmull-Rom through nine bilinear taps. The paintings are magnified two to four times on a
+// retina screen; plain bilinear smears them, this keeps the brushwork's edges.
+vec3 tex(sampler2D t, vec2 uv, vec2 size) {
+  vec2 sp = uv * size, tc = floor(sp - 0.5) + 0.5, f = sp - tc;
+  vec2 w0 = f * (-0.5 + f * (1.0 - 0.5 * f));
+  vec2 w1 = 1.0 + f * f * (-2.5 + 1.5 * f);
+  vec2 w2 = f * (0.5 + f * (2.0 - 1.5 * f));
+  vec2 w3 = f * f * (-0.5 + 0.5 * f);
+  vec2 w12 = w1 + w2;
+  vec2 t0 = (tc - 1.0) / size, t3 = (tc + 2.0) / size, tm = (tc + w2 / w12) / size;
+  vec3 c = (texture2D(t, vec2(t0.x, t0.y)).rgb * w0.x + texture2D(t, vec2(tm.x, t0.y)).rgb * w12.x + texture2D(t, vec2(t3.x, t0.y)).rgb * w3.x) * w0.y
+         + (texture2D(t, vec2(t0.x, tm.y)).rgb * w0.x + texture2D(t, vec2(tm.x, tm.y)).rgb * w12.x + texture2D(t, vec2(t3.x, tm.y)).rgb * w3.x) * w12.y
+         + (texture2D(t, vec2(t0.x, t3.y)).rgb * w0.x + texture2D(t, vec2(tm.x, t3.y)).rgb * w12.x + texture2D(t, vec2(t3.x, t3.y)).rgb * w3.x) * w3.y;
+  return clamp(c, 0.0, 1.0);
+}
 // white line-work, like the painting redrawn in chalk
 float etch(sampler2D t, vec2 uv, vec2 px) {
   float tl = lum(texture2D(t, uv + px * vec2(-1, -1)).rgb), tc = lum(texture2D(t, uv + px * vec2(0, -1)).rgb), tr = lum(texture2D(t, uv + px * vec2(1, -1)).rgb);
@@ -58,12 +73,12 @@ void main() {
   // the painting being left pushes on into the light
   vec3 camA = uCamA; camA.x *= 1.0 + 0.35 * t * t; camA.yz = mix(camA.yz, uOrb, 0.5 * t);
   vec2 ua = cover(uv, uSizeA, camA);
-  vec3 a = texture2D(uA, ua).rgb;
+  vec3 a = tex(uA, ua, uSizeA);
   vec3 col = shade(a, uv, uDimA);
 
   if (uHasB > 0.5 && t > 0.0) {
     vec2 ub = cover(uv, uSizeB, uCamB);
-    vec3 b = shade(texture2D(uB, ub).rgb, uv, uDimB);
+    vec3 b = shade(tex(uB, ub, uSizeB), uv, uDimB);
     float eA = etch(uA, ua, 1.2 / uRes / camA.x);
     float eB = etch(uB, ub, 1.2 / uRes / uCamB.x);
 

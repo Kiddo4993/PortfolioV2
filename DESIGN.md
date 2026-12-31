@@ -69,11 +69,28 @@ Smooth scroll is Lenis (`lerp 0.085`). Everything else is driven by scroll posit
 - plates settle as they arrive (the painting crop scales 1.28 to 1, the screenshot rises 90px);
   cloud words drift at their own rates, the small ones blurred and pale like distant ones;
 - the robot drives, lifts its arm at 74–88%, and the camera cranes up at the end.
+- each lead project is a set-piece: its section is 230vh and the stage sticks while `--p` runs 0 to 1,
+  and every effect is a function of `--p` in CSS (scroll back and it plays backwards):
+  - **Fixel:** the screenshot rises and settles while crops of the chapter painting and two fact chips
+    orbit it at three depths (back ones blurred and pale);
+  - **Train AI:** pale cards drift past at depth-scaled speeds behind the screenshot; a prompt in
+    front types the clone command, then holds;
+  - **SparkVEX, Star Trek Lab:** a full-length capture of the live site scrolls inside a browser
+    window, with a tap ring at three points;
+  - **For people:** SaintThunderBird and Leo Club rise in as a staggered pair, each growing a caption
+    bubble;
+  - **Ledger:** rows write in, in reading order, with a hairline wiping in above each.
+
+  On phones the pieces unpin and play as they enter the screen.
 
 UI transitions use `cubic-bezier(0.22, 1, 0.36, 1)` at 200–400ms. Reduced motion: no Lenis, no intro, zoom,
 dissolve, drift or rail travel (paintings cut at the midpoint); the turn and the drive still follow the scrollbar.
+Set-pieces unpin and show their finished state, with the browser captures resting on the top of each site.
 
 ## Rasters and provenance
+
+Paintings in `art/` are WebP q90 from the photos in `~/Desktop/Art Folder/Art` (no upscaling); the stage samples them with Catmull-Rom. `og.jpg` is laid out in HTML over *Recurrence* and rendered in Chrome. The favicon is a hand-drawn SVG D shared with the art and film sites.
+
 
 - `art/`: Dylan's paintings, from art-portfolio.dylanduan2010.dev; `life-after-effects-ink.webp` is an
   inverted, desaturated derivative.
