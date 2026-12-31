@@ -352,21 +352,6 @@ measure();
 measurePieces();
 requestAnimationFrame(frame);
 
-// ---------- doors: the film door plays its loop on hover, or when it is on screen on touch ----------
-const film = $(".door video");
-if (film && !reduce) {
-  const door = film.closest(".door");
-  const play = () => { film.preload = "auto"; film.play().catch(() => {}); };
-  const stop = () => film.pause();
-  door.addEventListener("pointerenter", play);
-  door.addEventListener("pointerleave", stop);
-  door.addEventListener("focus", play);
-  door.addEventListener("blur", stop);
-  if (matchMedia("(hover: none)").matches) {
-    new IntersectionObserver(([e]) => (e.isIntersecting ? play() : stop()), { threshold: 0.6 }).observe(door);
-  }
-}
-
 // ---------- copy ----------
 for (const b of $$("[data-copy]")) {
   b.addEventListener("click", async () => {

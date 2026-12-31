@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <!-- Dylan Duan, film. filmed: the same three stars moving, as a long exposure, beige on black. The three portfolios share these stars in the same places. -->
+  <rect width="128" height="128" rx="28" fill="#000000"/>
+  <defs><linearGradient id="t"><stop offset="0" stop-color="#d9cbb0" stop-opacity="0"/><stop offset="1" stop-color="#d9cbb0"/></linearGradient></defs><rect x="8" y="77.0" width="24" height="22.0" rx="11.0" fill="url(#t)"/><circle cx="32" cy="88" r="12.0" fill="#d9cbb0"/><rect x="24" y="26.2" width="40" height="27.5" rx="13.8" fill="url(#t)"/><circle cx="64" cy="40" r="15.0" fill="#d9cbb0"/><rect x="64" y="70.1" width="32" height="19.8" rx="9.9" fill="url(#t)"/><circle cx="96" cy="80" r="10.8" fill="#d9cbb0"/>
+</svg>

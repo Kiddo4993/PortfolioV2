@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
-  <!-- Dylan Duan, coding: one D shared by the three portfolios; caret: the D's counter is a terminal cursor. Edges on 8-unit steps (1px at 16). -->
+  <!-- Dylan Duan, coding. plotted: three stars from Recurrence as a graph, nodes and edges, white on night. The three portfolios share these stars in the same places. -->
   <rect width="128" height="128" rx="28" fill="#0d0e11"/>
-  <path fill="#e6e5da" fill-rule="evenodd" d="M24 24H64C88 24 104 40 104 64S88 104 64 104H24ZM48 40H64V88H48Z"/>
+  <path d="M32 88L64 40L96 80" fill="none" stroke="#e6e5da" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><circle cx="32" cy="88" r="13.0" fill="#0d0e11" stroke="#e6e5da" stroke-width="8"/><circle cx="64" cy="40" r="16.2" fill="#0d0e11" stroke="#e6e5da" stroke-width="8"/><circle cx="96" cy="80" r="11.7" fill="#0d0e11" stroke="#e6e5da" stroke-width="8"/>
 </svg>

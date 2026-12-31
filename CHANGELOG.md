@@ -2,6 +2,15 @@
 
 All notable changes to this project will be documented here.
 
+## [2026-12-30] - Icons that tell one story, and a filmstrip door
+### Changed
+- New tab icons on all three sites, showing the same three stars from *Recurrence* in the same places:
+  - plotted as a graph here (code);
+  - painted as dabs of gold and coral on the art site;
+  - filmed as long-exposure trails on the film site.
+- The Film door is now a strip of film across its frame: one real still from each of the seven films, each labelled with its title. Hovering or focusing the door winds the strip on through the gate; leaving winds it back. It no longer uses the drone clip. Under reduced motion the strip stays put.
+- Each door carries its site's icon. The colophon explains the three stars.
+
 ## [2026-12-30] - Sharper art, icons and covers
 ### Changed
 - The paintings are sharper:

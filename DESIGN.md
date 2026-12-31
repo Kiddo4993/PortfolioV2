@@ -89,12 +89,12 @@ Set-pieces unpin and show their finished state, with the browser captures restin
 
 ## Rasters and provenance
 
-Paintings in `art/` are WebP q90 from the photos in `~/Desktop/Art Folder/Art` (no upscaling); the stage samples them with Catmull-Rom. `og.jpg` is laid out in HTML over *Recurrence* and rendered in Chrome. The favicon is a hand-drawn SVG D shared with the art and film sites.
+Paintings in `art/` are WebP q90 from the photos in `~/Desktop/Art Folder/Art` (no upscaling); the stage samples them with Catmull-Rom. `og.jpg` is laid out in HTML over *Recurrence* and rendered in Chrome. The tab icon is three stars from *Recurrence* at the same positions on all three sites: plotted (nodes and edges) here, painted on the art site, filmed (trails) on the film site. Sources are `favicon.svg` and `marks/`.
 
 
 - `art/`: Dylan's paintings, from art-portfolio.dylanduan2010.dev; `life-after-effects-ink.webp` is an
   inverted, desaturated derivative.
 - `shots/`: captured from each project's live site.
-- `film/ascend.*`: from media-portfolio.dylanduan2010.dev. `film/morph/`: the AI clip above.
+- `film/reel/`: one print still per film from media-portfolio.dylanduan2010.dev (`media/*/print-*.jpg`), 480 px WebP. `film/ascend.*` is no longer used. `film/morph/`: the AI clip above.
   `film/wolf/`: *Recurrence* set in motion by Muse Video 2 (Creative Claw), first frame is the painting.
 - `robot/robot.glb`: built by `robot/make-robot.py` in Blender.

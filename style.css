@@ -275,6 +275,19 @@ html.intro-go .top, html.intro-go .rail, html.intro-go .cover .credit { animatio
 .door-name { font: 650 clamp(40px, 5vw, 76px)/0.9 var(--sans); letter-spacing: -0.04em; }
 .door-url { margin-top: 8px; font: 500 14px/1.3 var(--sans); }
 .door:focus-visible { outline-offset: 4px; outline-color: var(--ink); }
+.door-mark { position: absolute; top: clamp(18px, 2.4vw, 30px); left: clamp(18px, 2.4vw, 30px); width: 40px; height: 40px; border-radius: 9px; box-shadow: 0 0 0 1px rgb(217 203 176 / 0.4); }
+/* the film door: one still from each film, on a strip that runs through the frame like film through a gate */
+.reel { display: flex; align-items: center; background: #15130f; overflow: hidden; }
+.reel-strip { flex: none; width: 100%; transform: rotate(-7deg) scale(1.18); background: #050504; padding: 20px 12px 30px; position: relative; }
+.reel-strip::before, .reel-strip::after { content: ""; position: absolute; left: 0; right: 0; height: 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='21' height='8'%3E%3Crect x='6' width='9' height='8' rx='1.5' fill='%23d9cbb0'/%3E%3C/svg%3E") 0 0 / 21px 8px repeat-x; opacity: 0.55; }
+.reel-strip::before { top: 6px; }
+.reel-strip::after { bottom: 6px; }
+.reel-track { display: flex; width: max-content; transition: transform 9s cubic-bezier(0.33, 0, 0.2, 1); }
+/* at the door the strip winds on through the gate, and winds back when you leave */
+.door-film:hover .reel-track, .door-film:focus-visible .reel-track { transform: translateX(-52%); }
+.reel-cell { display: flex; flex-direction: column; gap: 6px; width: clamp(170px, 19vw, 260px); margin-right: 8px; }
+.reel-cell img { display: block; width: 100%; aspect-ratio: 16 / 9; height: auto; object-fit: cover; }
+.reel-edge { font: 500 10px/1 var(--sans); color: #d9cbb0; opacity: 0.7; white-space: nowrap; }
 .close { margin-top: clamp(56px, 7vw, 96px); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 48px; max-width: 1180px; }
 .close-head { font: 650 20px/1.2 var(--sans); }
 .close p { margin-top: 8px; font-size: 15.5px; color: var(--ink-2); max-width: 48ch; }
@@ -327,6 +340,7 @@ html:not(.js) .ink { background: url(art/life-after-effects-ink.webp) center / c
 html:not(.js) .drive { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
+  .reel-track { transition: none; }
   .piece.feature, .piece { height: auto; }
   .piece-stage { position: relative; height: auto; min-height: 0; padding: 40px 0; }
   .ghost { transform: scale(calc(0.8 + var(--z) * 0.2)); }
