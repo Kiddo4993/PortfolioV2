@@ -12,6 +12,7 @@ All notable changes to this project will be documented here.
 - VentureLift and FutureMe moved into Learning, with links to venturelift.org and futureme.venturelift.org. FutureMe is now described from its own site, a three-day personal finance program; the old "hackathon" description was wrong.
 - Elsewhere has a third door, Code, linking to GitHub.
 - The tab icon is a D again, with the three stars from *Recurrence* at its corners: plotted here, painted gold and coral on the art site, streaking on the film site.
+- The curl edition lists the text-only cards too (THP, doc-mode, the Discord bot, VentureLift, FutureMe) under Smaller things, so it matches the page again.
 
 ## [2026-12-30] - Icons that tell one story, and a filmstrip door
 ### Changed

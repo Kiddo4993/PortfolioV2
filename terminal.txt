@@ -110,6 +110,20 @@
             [38;5;175m│[0m   progression charts and a home-screen widget.
             [38;5;175m│[0m ▪ [38;5;175m]8;;https://github.com/Kiddo4993/Pokemon-Game\PokéBattle Arena]8;;\[0m, a Pokémon battle game for web dev class.
             [38;5;175m│[0m   It plays in the browser.
+            [38;5;175m│[0m ▪ [38;5;175m]8;;https://github.com/Kiddo4993/Plugin\THP, the Task Handoff Protocol]8;;\[0m: Route one task spec to
+            [38;5;175m│[0m   whichever AI backend fits it best on cost, latency and past
+            [38;5;175m│[0m   success: Claude, Gemini, anything OpenAI-compatible, or a
+            [38;5;175m│[0m   local Ollama model.
+            [38;5;175m│[0m ▪ [38;5;175m]8;;https://github.com/Kiddo4993/doc-mode\doc-mode]8;;\[0m: A Claude Code mod that makes terminal replies read
+            [38;5;175m│[0m   like a well-set document instead of a wall of text.
+            [38;5;175m│[0m ▪ [38;5;175m]8;;https://github.com/Kiddo4993/Discord-Bot-Imbued-With-AI-Claude-API-\Discord bot]8;;\[0m: A Discord bot on the Claude API, prompted so
+            [38;5;175m│[0m   hard it acts like an actual unhinged person instead of a
+            [38;5;175m│[0m   polite assistant.
+            [38;5;175m│[0m ▪ [38;5;175m]8;;https://www.venturelift.org/\VentureLift]8;;\[0m: The site for VentureLift, a week-long business
+            [38;5;175m│[0m   program for students hosted at St. George's School.
+            [38;5;175m│[0m ▪ [38;5;175m]8;;https://futureme.venturelift.org/\FutureMe at VentureLift]8;;\[0m: The site for FutureMe, a three-day
+            [38;5;175m│[0m   personal finance program for students entering Grades 9 and
+            [38;5;175m│[0m   10, hosted by St. George's School in Vancouver.
             [38;5;175m└[0m
 
 [38;5;203m[1m V E R D I C T[0m

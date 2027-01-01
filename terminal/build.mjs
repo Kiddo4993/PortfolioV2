@@ -42,6 +42,12 @@ const wip = projects.filter((p) => !p.wp);
 const minorBlock = (html.match(/<ul class="minor"[^>]*>([\s\S]*?)<\/ul>/) || [])[1] || "";
 // a small card's Open/Source button repeats its name link, so the terminal skips it
 const minor = [...minorBlock.matchAll(/<li[^>]*>([\s\S]*?)<\/li>/g)].map((m) => { const body = m[1].replace(/<p class="project-links"[^>]*>[\s\S]*?<\/p>/g, ""); const [l] = links(body); return { title: l?.label || "", url: l?.url || "", line: text(body) }; });
+// text-only cards (THP, doc-mode, the Discord bot, the VentureLift sites) are not articles, so they ride with the smaller things
+const textCards = [...html.matchAll(/<div class="feature feature-text">([\s\S]*?)<\/div>/g)].map((m) => {
+  const b = m[1], title = pick(b, /<h3[^>]*>([\s\S]*?)<\/h3>/), [l] = links(b);
+  return { title, url: l?.url || "", line: `${title}: ${pick(b, /class="feature-p">([\s\S]*?)<\/p>/)}` };
+});
+minor.push(...textCards);
 const minorAttrs = (html.match(/id="smaller-things"([^>]*)>/) || [])[1] || "";
 const artSite = (html.match(/href="(https:\/\/art-portfolio[^"]+)"/) || [])[1];
 const filmSite = (html.match(/href="(https:\/\/media-portfolio[^"]+)"/) || [])[1];
