@@ -12,6 +12,7 @@ All notable changes to this project will be documented here.
 - VentureLift and FutureMe moved into Learning, with links to venturelift.org and futureme.venturelift.org. FutureMe is now described from its own site, a three-day personal finance program; the old "hackathon" description was wrong.
 - Elsewhere has a third door, Code, linking to GitHub.
 - The tab icon is a D again, with the three stars from *Recurrence* at its corners: plotted here, painted gold and coral on the art site, streaking on the film site.
+- Open source now ends with the 49 open-source projects that have merged a pull request from me, most starred first (awesome-go, GitHub Docs, tinygo, PyRIT, openlibrary and the rest). Each links to the pull request, and its title shows on hover. This replaces the index of my own repos: each project still links its source from its own chapter, and the three portfolio sites' source is one click away through the Code door.
 - The curl edition lists the text-only cards too (THP, doc-mode, the Discord bot, VentureLift, FutureMe) under Smaller things, so it matches the page again.
 
 ## [2026-12-30] - Icons that tell one story, and a filmstrip door
